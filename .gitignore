@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+*.log
+
+# Reference images belong to their creators: keep them local, commit only the notes
+references/**/*.webp
+references/**/*.png
+references/**/*.jpg
+references/**/*.jpeg
+references/**/*.gif

@@ -1,0 +1,796 @@
+/* Chapter 7: Contact, the Lantern Night. Indigo sky, crescent moon, rising lanterns over a calm river. */
+
+.chapter-shell[data-chapter='contact'] .chapter-shell__main {
+  display: block;
+  padding: 0;
+  place-items: normal;
+}
+
+.chapter-shell[data-chapter='contact'] {
+  scrollbar-color: #f5a33b #070a18;
+}
+
+.lantern-night {
+  --night: #070a18;
+  --indigo: #1b2250;
+  --lantern: #f5a33b;
+  --glow: #ffd08a;
+  --moon: #f3e9c6;
+  --river: #12324a;
+  --l-title: 'Cormorant Garamond', Georgia, serif;
+  position: relative;
+  width: 100%;
+  font-family: var(--l-title);
+  color: var(--moon);
+  background: var(--night);
+  overflow-x: clip;
+}
+
+/* ---------- the night sky ---------- */
+
+.night {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: max(100vh, 760px);
+  padding: 124px 16px 0;
+  overflow: hidden;
+}
+
+.night__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 22% at 50% 80%, rgb(245 163 59 / 0.28), transparent 70%),
+    linear-gradient(180deg, #070a18 0%, #10153a 40%, #1b2250 68%, #2a2a5a 80%, #0b1830 81%);
+}
+
+.night__moon {
+  position: absolute;
+  z-index: 1;
+  top: 86px;
+  right: 9%;
+  width: 120px;
+}
+
+.moon {
+  display: block;
+  width: 100%;
+}
+
+.night__canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* The river below the bank; the canvas paints the lanterns' reflections over it. */
+.night__river {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80%;
+  bottom: 0;
+  background: linear-gradient(180deg, #12324a, #0a1c2e 60%, #070f1c);
+}
+
+.night__river::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 14px;
+  background:
+    radial-gradient(ellipse 60px 12px at 10% 100%, #050814 98%, transparent) 0 0 / 220px 14px repeat-x,
+    linear-gradient(180deg, transparent 60%, #050814 60%);
+}
+
+.night__shimmer {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(180deg, transparent 0 9px, rgb(255 208 138 / 0.06) 9px 10px);
+  background-size: 140% 100%;
+  animation: river-shimmer 9s linear infinite;
+}
+
+@keyframes river-shimmer {
+  to {
+    background-position: -140px 20px;
+  }
+}
+
+/* ---------- heading ---------- */
+
+.night__head {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.night__kicker {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgb(243 233 198 / 0.75);
+}
+
+.night__title {
+  position: relative;
+  display: inline-block;
+  margin: 0.05em 0 0.15em;
+  font-size: clamp(2.8rem, 6vw, 4.3rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.05;
+  color: #ffe7b8;
+  text-shadow: 0 0 24px rgb(245 163 59 / 0.55);
+}
+
+.night__title:focus {
+  outline: none;
+}
+
+.night__title:focus-visible {
+  outline: 2px dashed var(--glow);
+  outline-offset: 8px;
+}
+
+.night__perch {
+  position: absolute;
+  top: 4px;
+  right: -14px;
+  width: 1px;
+  height: 1px;
+}
+
+.night__intro {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgb(243 233 198 / 0.88);
+}
+
+/* ---------- the four link lanterns ---------- */
+
+.night__links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px clamp(18px, 5vw, 64px);
+  margin: clamp(36px, 7vh, 80px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.night__link:nth-child(even) {
+  margin-top: 34px;
+}
+
+.sky-lantern {
+  display: grid;
+  justify-items: center;
+  width: 128px;
+  color: var(--moon);
+  text-decoration: none;
+  border-radius: 14px;
+  animation: lantern-bob 4.6s ease-in-out calc(var(--i, 0) * -1.1s) infinite;
+}
+
+.night__link {
+  --i: 0;
+}
+
+.night__link .sky-lantern {
+  animation-delay: calc(var(--i) * -1.1s);
+}
+
+@keyframes lantern-bob {
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+.sky-lantern__art {
+  display: block;
+  width: 104px;
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+.sky-lantern__glow {
+  opacity: 0.75;
+  transition: opacity 0.4s ease;
+}
+
+.sky-lantern__flame {
+  transform-origin: 60px 128px;
+  animation: flame-flicker 1.8s ease-in-out infinite;
+}
+
+@keyframes flame-flicker {
+  50% {
+    transform: scaleY(1.15) scaleX(0.92);
+  }
+}
+
+.sky-lantern:hover .sky-lantern__art,
+.sky-lantern:focus-visible .sky-lantern__art {
+  transform: translateY(-6px) scale(1.06);
+  filter: brightness(1.12);
+}
+
+.sky-lantern:hover .sky-lantern__glow,
+.sky-lantern:focus-visible .sky-lantern__glow,
+.sky-lantern.is-lit .sky-lantern__glow {
+  opacity: 1;
+}
+
+.sky-lantern.is-lit .sky-lantern__art {
+  transform: translateY(-18px) scale(1.1);
+  filter: brightness(1.25) drop-shadow(0 0 18px rgb(255 208 138 / 0.8));
+}
+
+.sky-lantern:focus-visible {
+  outline: 2px dashed var(--glow);
+  outline-offset: 4px;
+}
+
+.sky-lantern__tag {
+  display: grid;
+  justify-items: center;
+  margin-top: 4px;
+}
+
+.sky-lantern__label {
+  font-size: 1.45rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #ffe7b8;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+}
+
+.sky-lantern__hint {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(243 233 198 / 0.7);
+}
+
+.night__hint {
+  position: relative;
+  z-index: 2;
+  margin: 26px 0 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: rgb(243 233 198 / 0.65);
+  pointer-events: none;
+}
+
+.night__to-form {
+  position: relative;
+  z-index: 2;
+  margin: 14px 0 0;
+  padding: 10px 26px;
+  border: 1px solid rgb(255 208 138 / 0.65);
+  border-radius: 999px;
+  background: rgb(7 10 24 / 0.55);
+  color: #ffe7b8;
+  font: italic 600 1.25rem var(--l-title);
+  cursor: pointer;
+  box-shadow: 0 0 18px rgb(245 163 59 / 0.25);
+}
+
+.night__to-form:hover {
+  background: rgb(245 163 59 / 0.18);
+}
+
+.night__to-form:focus-visible,
+.lantern-btn:focus-visible,
+.shooting-star:focus-visible {
+  outline: 2px dashed var(--glow);
+  outline-offset: 4px;
+}
+
+/* ---------- the shooting star ---------- */
+
+.shooting-star {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.shooting-star__art {
+  display: block;
+  width: 100%;
+}
+
+.shooting-star--flying {
+  top: 12%;
+  left: -170px;
+  width: 170px;
+  animation: star-fly 3.4s cubic-bezier(0.3, 0.1, 0.6, 1) forwards;
+}
+
+@keyframes star-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(10deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(78vw, 24vh) rotate(10deg);
+  }
+}
+
+/* Missed, it rests by the moon and twinkles until someone catches it. */
+.shooting-star--resting {
+  top: 168px;
+  right: calc(9% + 116px);
+  width: 54px;
+  animation: star-twinkle 2.4s ease-in-out infinite;
+}
+
+.shooting-star--resting .shooting-star__tail {
+  display: none;
+}
+
+@keyframes star-twinkle {
+  50% {
+    transform: scale(1.25) rotate(12deg);
+    filter: drop-shadow(0 0 8px #fff6dc);
+  }
+}
+
+.star-note {
+  position: absolute;
+  z-index: 3;
+  top: 214px;
+  right: 6%;
+  margin: 0;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgb(7 10 24 / 0.75);
+  color: #fff6dc;
+  font-size: 1.2rem;
+  font-style: italic;
+  font-weight: 600;
+  box-shadow: 0 0 16px rgb(255 246 220 / 0.25);
+}
+
+.star-note:not(.is-shown) {
+  display: none;
+}
+
+/* ---------- the paper lantern form ---------- */
+
+.lantern-letter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 90px 16px 110px;
+  scroll-margin-top: 20px;
+  background:
+    radial-gradient(1px 1px at 12% 20%, #f3e9c6 99%, transparent), radial-gradient(1px 1px at 72% 12%, #f3e9c6 99%, transparent),
+    radial-gradient(1.5px 1.5px at 40% 60%, #f3e9c6 99%, transparent), radial-gradient(1px 1px at 88% 70%, #f3e9c6 99%, transparent),
+    radial-gradient(1px 1px at 22% 84%, #f3e9c6 99%, transparent), radial-gradient(1.2px 1.2px at 60% 36%, #f3e9c6 99%, transparent),
+    linear-gradient(180deg, #070f1c, #0e1434 40%, #0b0f24);
+}
+
+.paper-lantern {
+  position: relative;
+  z-index: 5;
+  width: min(540px, 100%);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 34px rgb(255 180 90 / 0.35));
+  transition: transform 0.65s cubic-bezier(0.5, 0, 0.3, 1);
+}
+
+.paper-lantern__glow {
+  position: absolute;
+  inset: -12% -16%;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgb(255 208 138 / 0.28), transparent 65%);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.paper {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 14px;
+  padding: 58px 14% 66px;
+  clip-path: polygon(10% 0, 90% 0, 100% 9%, 91% 100%, 9% 100%, 0 9%);
+  background:
+    repeating-linear-gradient(90deg, rgb(184 86 26 / 0.09) 0 1px, transparent 1px 64px), linear-gradient(180deg, #f3cf98, #fbe7c4 22%, #fdf1da 60%, #f8dcae);
+  color: #3a2414;
+}
+
+/* Lit, the paper glows amber from within. */
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #c45f1c, #f5a33b 45%, #ffe6b0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.paper > * {
+  transition: opacity 0.35s ease;
+}
+
+.paper__title {
+  margin: 0;
+  font-size: 2.1rem;
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+  color: #7a3510;
+}
+
+.paper__hint {
+  margin: -8px 0 4px;
+  font-size: 1.1rem;
+  font-style: italic;
+  text-align: center;
+  color: #6b4426;
+}
+
+.paper__field {
+  display: grid;
+  gap: 2px;
+}
+
+.paper__field label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6b3a18;
+}
+
+.paper__field input,
+.paper__field textarea {
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1.5px solid rgb(122 53 16 / 0.45);
+  border-radius: 0;
+  background: transparent;
+  font: 500 1.2rem var(--l-title);
+  color: #2b1608;
+}
+
+.paper__field textarea {
+  resize: vertical;
+  min-height: 112px;
+  line-height: 28px;
+  background: repeating-linear-gradient(180deg, transparent 0 27px, rgb(122 53 16 / 0.22) 27px 28px);
+  border-bottom: 0;
+}
+
+.paper__field input:focus,
+.paper__field textarea:focus {
+  outline: none;
+  border-bottom-color: #c45f1c;
+  box-shadow: 0 2px 0 #c45f1c;
+}
+
+.paper__field textarea:focus {
+  box-shadow: inset 0 0 0 2px rgb(196 95 28 / 0.5);
+  border-radius: 4px;
+}
+
+.paper__field input[aria-invalid='true'],
+.paper__field textarea[aria-invalid='true'] {
+  border-bottom-color: #9b2c1c;
+}
+
+.paper__error {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #9b2c1c;
+}
+
+.paper__error a {
+  color: inherit;
+}
+
+.paper__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.paper .lantern-btn {
+  justify-self: center;
+  margin-top: 6px;
+}
+
+.paper__status:empty {
+  display: none;
+}
+
+.paper__status {
+  text-align: center;
+}
+
+.paper-lantern__ring {
+  position: absolute;
+  z-index: 2;
+  left: 12%;
+  right: 12%;
+  bottom: -9px;
+  height: 18px;
+  border: 3px solid #6b4a2a;
+  border-radius: 50%;
+}
+
+.paper-lantern__flame {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: -8px;
+  width: 30px;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.flame {
+  display: block;
+  width: 100%;
+  animation: flame-flicker 1.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Fold, light, fly. */
+.paper-lantern--folding,
+.paper-lantern--lit {
+  transform: scale(0.42, 0.6);
+}
+
+.paper-lantern--folding .paper > *,
+.paper-lantern--lit .paper > *,
+.paper-lantern--flying .paper > * {
+  opacity: 0;
+}
+
+.paper-lantern--lit .paper::after,
+.paper-lantern--flying .paper::after {
+  opacity: 1;
+}
+
+.paper-lantern--lit .paper-lantern__flame,
+.paper-lantern--flying .paper-lantern__flame {
+  opacity: 1;
+}
+
+.paper-lantern--lit,
+.paper-lantern--flying {
+  filter: drop-shadow(0 0 40px rgb(255 190 100 / 0.8));
+}
+
+.paper-lantern--flying {
+  animation: lantern-fly 2.6s cubic-bezier(0.45, 0, 0.7, 1) forwards;
+}
+
+@keyframes lantern-fly {
+  0% {
+    transform: scale(0.42, 0.6);
+  }
+  30% {
+    transform: translate(-18px, -22vh) scale(0.36, 0.52) rotate(-3deg);
+  }
+  60% {
+    transform: translate(16px, -60vh) scale(0.26, 0.38) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-6px, -110vh) scale(0.14, 0.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- sent ---------- */
+
+.lantern-sent {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 520px;
+  text-align: center;
+}
+
+.lantern-sent__title {
+  margin: 0;
+  font-size: 2.3rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #ffe7b8;
+  text-shadow: 0 0 20px rgb(245 163 59 / 0.5);
+}
+
+.lantern-sent__title:focus {
+  outline: none;
+}
+
+.lantern-sent__title:focus-visible {
+  outline: 2px dashed var(--glow);
+  outline-offset: 6px;
+}
+
+.lantern-sent__text {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* ---------- buttons ---------- */
+
+.lantern-btn {
+  display: inline-block;
+  padding: 11px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffbf62, #e8862a);
+  color: #2a1405;
+  font: 600 1.2rem var(--l-title);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 22px rgb(245 163 59 / 0.45);
+}
+
+.lantern-btn:hover {
+  background: linear-gradient(180deg, #ffcd80, #f0953a);
+}
+
+.lantern-btn:disabled {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.lantern-btn--soft {
+  background: transparent;
+  border: 1px solid rgb(255 208 138 / 0.6);
+  color: #ffe7b8;
+  box-shadow: none;
+}
+
+.lantern-btn--soft:hover {
+  background: rgb(245 163 59 / 0.15);
+}
+
+/* ---------- the end ---------- */
+
+.the-end {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 16px 120px;
+  text-align: center;
+  background: #0b0f24;
+}
+
+.the-end__title {
+  margin: 0;
+  font-size: 2.2rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #ffe7b8;
+}
+
+.the-end__text {
+  margin: 0;
+  font-size: 1.2rem;
+  color: rgb(243 233 198 / 0.85);
+}
+
+.the-end__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 719px) {
+  .night {
+    min-height: 0;
+    /* Enough room under the button for the river (the bottom fifth of the sky) to show. */
+    padding: 84px 14px 270px;
+  }
+
+  .night__moon {
+    top: 78px;
+    right: 4%;
+    width: 72px;
+  }
+
+  .night__intro {
+    font-size: 1.12rem;
+  }
+
+  .night__links {
+    display: grid;
+    grid-template-columns: repeat(2, 128px);
+    gap: 8px 28px;
+  }
+
+  .night__link:nth-child(even) {
+    margin-top: 22px;
+  }
+
+  .sky-lantern__art {
+    width: 84px;
+  }
+
+  .shooting-star--resting {
+    top: 130px;
+    right: calc(4% + 70px);
+    width: 44px;
+  }
+
+  .star-note {
+    top: 168px;
+    right: 4%;
+    font-size: 1.05rem;
+  }
+
+  .paper {
+    padding: 52px 12% 60px;
+  }
+
+  .paper__title {
+    font-size: 1.8rem;
+  }
+}
+
+/* ---------- calm version (reduced motion): a still night ---------- */
+
+.lantern-night--calm *,
+.lantern-night--calm *::before,
+.lantern-night--calm *::after {
+  animation: none !important;
+  transition-duration: 0.01s !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lantern-night *,
+  .lantern-night *::before,
+  .lantern-night *::after {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+}

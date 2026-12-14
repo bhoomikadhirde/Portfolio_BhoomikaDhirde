@@ -1,0 +1,1909 @@
+/* Chapter 4: the Academy of Enchanted Code, a candle-lit study of skills. */
+
+.chapter-shell[data-chapter='wizard'] .chapter-shell__main {
+  display: block;
+  padding: 0;
+  /* place-items also centres block children in current browsers: stretch the study instead. */
+  place-items: normal;
+}
+
+.chapter-shell[data-chapter='wizard'] {
+  scrollbar-color: #c9a24b #140c26;
+}
+
+.study {
+  --midnight: #2a1b4a;
+  --burgundy: #5b1a22;
+  --candle: #e5b84b;
+  --emerald: #1f7a5a;
+  --parchment: #e8d5b0;
+  --ink: #2b1b12;
+  --cream: #f7e7bf;
+  --study-title: 'Cinzel', 'Cinzel Decorative', Georgia, serif;
+  --study-body: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
+  position: relative;
+  width: 100%;
+  font-family: var(--study-body);
+  color: var(--cream);
+  background: linear-gradient(180deg, #160d2c 0%, #1d1236 40%, #140c26 100%);
+}
+
+/* ---------- the great hall ---------- */
+
+.hall {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hall > * {
+  position: absolute;
+}
+
+.hall__wall {
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 70%, rgb(201 182 255 / 0.18), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 12%, rgb(229 184 75 / 0.16), transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 58px, rgb(0 0 0 / 0.22) 58px 60px),
+    repeating-linear-gradient(90deg, transparent 0 118px, rgb(0 0 0 / 0.14) 118px 120px),
+    linear-gradient(180deg, #24173f 0%, #1c1234 60%, #150c28 100%);
+}
+
+/* the floor, where the orb's light pools */
+.hall__wall::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(180deg, #1a102e, #0f081c);
+  border-top: 2px solid rgb(229 184 75 / 0.18);
+}
+
+.hall__window {
+  bottom: 20%;
+  z-index: -1;
+  height: 64%;
+  filter: drop-shadow(0 0 26px rgb(59 91 169 / 0.45));
+}
+
+.hall__window svg {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.hall__window--left {
+  left: 2%;
+}
+
+.hall__window--right {
+  right: 2%;
+}
+
+/* moonlight falling through the glass */
+.hall__window::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  left: 20%;
+  width: 60%;
+  height: 120%;
+  background: linear-gradient(180deg, rgb(159 192 255 / 0.16), transparent 80%);
+  transform: skewX(-14deg);
+  transform-origin: top;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.hall__window--right::after {
+  transform: skewX(14deg);
+}
+
+.window__shine {
+  animation: study-shine 7s ease-in-out infinite;
+}
+
+@keyframes study-shine {
+  50% {
+    opacity: 0.32;
+  }
+}
+
+/* ---------- candles ---------- */
+
+.hall__candles {
+  inset: 0 0 auto;
+  height: 42%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hall__candles .candle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(22px * var(--s));
+  animation: study-float calc(4.5s + var(--i) * 0.23s) ease-in-out calc(var(--i) * -0.6s) infinite;
+}
+
+.candle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+@keyframes study-float {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.candle__flame,
+.candle__glow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  opacity: 0;
+  scale: 0;
+  transition:
+    opacity 0.5s ease,
+    scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.4);
+}
+
+.candle__glow {
+  transform-origin: 50% 50%;
+}
+
+/* hall candles ignite left to right as the study opens */
+.hall__candles .candle__flame,
+.hall__candles .candle__glow {
+  animation: study-ignite 0.45s cubic-bezier(0.2, 0.8, 0.2, 1.4) calc(0.7s + var(--i) * 0.11s) forwards;
+}
+
+@keyframes study-ignite {
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.hall__candles .candle__glow {
+  animation-name: study-ignite-glow;
+}
+
+@keyframes study-ignite-glow {
+  to {
+    opacity: 0.4;
+    scale: 1;
+  }
+}
+
+.candle.is-lit .candle__flame {
+  opacity: 1;
+  scale: 1;
+}
+
+.candle.is-lit .candle__glow {
+  opacity: 0.4;
+  scale: 1;
+}
+
+.candle .candle__flame path:first-child {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: study-flicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes study-flicker {
+  0% {
+    transform: scaleY(1) skewX(0);
+  }
+  40% {
+    transform: scaleY(1.08) skewX(-3deg);
+  }
+  100% {
+    transform: scaleY(0.94) skewX(3deg);
+  }
+}
+
+/* ---------- title and brass plate ---------- */
+
+.hall__head {
+  top: clamp(100px, 14vh, 130px);
+  left: 50%;
+  z-index: 3;
+  width: min(640px, calc(100vw - 32px));
+  translate: -50% 0;
+  text-align: center;
+}
+
+.brass-plate {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 8px 30px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f0d384 0%, #c9993a 48%, #8a5e1a 100%);
+  color: #3a2408;
+  font-family: var(--study-title);
+  font-weight: 700;
+  font-size: clamp(0.66rem, 1.6vw, 0.82rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgb(255 240 200 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.5),
+    inset 0 -2px 0 rgb(0 0 0 / 0.25),
+    0 4px 12px rgb(0 0 0 / 0.45);
+}
+
+/* the plate's two little screws */
+.brass-plate::before,
+.brass-plate::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2c4, #7a5214);
+}
+
+.brass-plate::before {
+  left: 10px;
+}
+
+.brass-plate::after {
+  right: 10px;
+}
+
+.hall__kicker {
+  margin: 18px 0 0;
+  font-family: var(--study-title);
+  font-size: 0.9rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--candle);
+}
+
+.hall__title {
+  margin: 0;
+  font-family: var(--study-title);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 7vw, 4.6rem);
+  line-height: 1.05;
+  color: var(--cream);
+  text-shadow:
+    0 0 24px rgb(229 184 75 / 0.55),
+    0 2px 0 rgb(0 0 0 / 0.4);
+}
+
+.hall__title:focus {
+  outline: none;
+}
+
+.hall__title:focus-visible {
+  outline: 3px solid var(--candle);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
+.hall__perch {
+  top: 0;
+  right: 18%;
+  width: 1px;
+  height: 1px;
+}
+
+/* ---------- orb, smoke trails and creatures ---------- */
+
+.hall__trails {
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* blur the whole layer (a blur on the stretched paths would smear them away) */
+  filter: blur(4px);
+  clip-path: inset(100% 0 0 0);
+  animation: study-smoke-rise 1.8s ease-out 1s forwards;
+}
+
+.trail {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+  animation: study-smoke-breathe 5s ease-in-out calc(3s + var(--i) * 0.4s) infinite;
+}
+
+/* the smoke rises from the orb */
+@keyframes study-smoke-rise {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes study-smoke-breathe {
+  50% {
+    opacity: 0.32;
+  }
+}
+
+.hall__orb {
+  left: 50%;
+  top: 66%;
+  z-index: 2;
+  width: clamp(150px, 17vw, 220px);
+  translate: -50% -12%;
+}
+
+.study--narrow .hall__orb {
+  top: 75%;
+  width: 140px;
+}
+
+.hall__orb svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.orb__halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: study-halo 4.5s ease-in-out infinite;
+}
+
+@keyframes study-halo {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.7;
+  }
+}
+
+.orb__swirl {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: study-swirl 16s linear infinite;
+}
+
+@keyframes study-swirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hall__creatures {
+  inset: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.hall__creatures li {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  translate: -50% -50%;
+  opacity: 0;
+  animation: study-appear 0.9s ease-out calc(2s + var(--i, 0) * 0.1s) forwards;
+}
+
+.hall__creatures li:nth-child(2) {
+  animation-delay: 2.15s;
+}
+
+.hall__creatures li:nth-child(3) {
+  animation-delay: 2.3s;
+}
+
+.hall__creatures li:nth-child(4) {
+  animation-delay: 2.45s;
+}
+
+@keyframes study-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.creature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(112px, 13vw, 170px);
+  padding: 4px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.3s ease;
+}
+
+.creature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 22px currentColor);
+  animation: study-drift 6s ease-in-out infinite;
+}
+
+.hall__creatures li:nth-child(2n) .creature svg {
+  animation-duration: 7.2s;
+  animation-delay: -2s;
+}
+
+@keyframes study-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+.creature:hover {
+  transform: scale(1.06);
+}
+
+.creature:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.creature__name {
+  margin-top: 2px;
+  font-family: var(--study-title);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  color: var(--cream);
+  text-shadow: 0 0 10px rgb(0 0 0 / 0.8);
+}
+
+.creature__school {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: currentColor;
+  text-shadow: 0 0 8px rgb(0 0 0 / 0.9);
+}
+
+.hall__hint {
+  left: 50%;
+  bottom: 14px;
+  z-index: 3;
+  margin: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-style: italic;
+  color: var(--parchment);
+  opacity: 0.85;
+}
+
+.hall__hint-arrow {
+  display: inline-block;
+  margin-left: 8px;
+  animation: study-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes study-bob {
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* ---------- quest filter ---------- */
+
+.library {
+  position: relative;
+  padding: 36px clamp(14px, 5vw, 64px) 80px;
+}
+
+.quest {
+  position: sticky;
+  top: 64px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  max-width: 820px;
+  margin: 0 auto 40px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgb(229 184 75 / 0.45);
+  background: rgb(26 16 48 / 0.93);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.quest__title {
+  margin: 0;
+  font-family: var(--study-title);
+  font-size: 1rem;
+  color: var(--candle);
+}
+
+.quest__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quest__option {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(229 184 75 / 0.55);
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.quest__option:hover {
+  background: rgb(229 184 75 / 0.14);
+}
+
+.quest__option[aria-pressed='true'] {
+  background: var(--candle);
+  color: var(--midnight);
+}
+
+.quest__option:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.quest__note {
+  width: 100%;
+  margin: 0;
+  font-style: italic;
+  font-size: 0.86rem;
+  opacity: 0.75;
+}
+
+/* ---------- shelves ---------- */
+
+.shelf {
+  max-width: 1100px;
+  margin: 0 auto 64px;
+  scroll-margin-top: 160px;
+}
+
+.shelf__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.shelf__candle {
+  position: relative;
+  flex: none;
+  width: 24px;
+}
+
+.shelf__perch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+}
+
+.shelf__emblem {
+  flex: none;
+  width: 70px;
+}
+
+.shelf__emblem svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.shelf__title {
+  margin: 0;
+  font-family: var(--study-title);
+  font-size: clamp(1.3rem, 3vw, 1.7rem);
+  color: var(--cream);
+}
+
+.shelf__title:focus {
+  outline: none;
+}
+
+.shelf__title:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 4px;
+}
+
+.shelf__covers {
+  margin: 2px 0 0;
+  font-style: italic;
+  color: var(--glow);
+}
+
+.shelf__body {
+  width: fit-content;
+  max-width: 100%;
+  padding: 20px 16px 10px;
+  border: 10px solid #4a2e1a;
+  border-radius: 12px 12px 4px 4px;
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--glow) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, #2b1a12, #1d110b);
+  box-shadow:
+    inset 0 0 40px rgb(0 0 0 / 0.65),
+    0 12px 30px rgb(0 0 0 / 0.5);
+}
+
+.shelf__body--book {
+  width: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.shelf__potions {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 22px;
+  column-gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- potions ---------- */
+
+.potion {
+  width: 130px;
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+
+.potion.is-dim {
+  opacity: 0.3;
+  filter: saturate(0.35);
+}
+
+.potion__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: grab;
+}
+
+.potion__button:active {
+  cursor: grabbing;
+}
+
+.potion__bottle {
+  display: block;
+  width: 62px;
+  height: 94px;
+  transition: translate 0.25s ease;
+}
+
+.potion__bottle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.potion__aura {
+  opacity: 0.32;
+  transition: opacity 0.3s ease;
+}
+
+.potion__button:hover .potion__bottle,
+.potion__button:focus-visible .potion__bottle {
+  translate: 0 -6px;
+}
+
+.potion__button:hover .potion__aura,
+.potion__button:focus-visible .potion__aura {
+  opacity: 0.85;
+}
+
+.potion__bubbles circle {
+  opacity: 0;
+  transform-box: fill-box;
+}
+
+.potion__button:hover .potion__bubbles circle,
+.potion__button:focus-visible .potion__bubbles circle,
+.potion.is-glowing .potion__bubbles circle {
+  animation: study-bubble 1.3s ease-in infinite;
+}
+
+.potion__bubbles circle:nth-child(2) {
+  animation-delay: 0.4s !important;
+}
+
+.potion__bubbles circle:nth-child(3) {
+  animation-delay: 0.8s !important;
+}
+
+@keyframes study-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+
+.potion.is-glowing .potion__aura {
+  opacity: 1;
+  animation: study-glow 2.2s ease-in-out infinite;
+}
+
+.potion.is-glowing .potion__bottle {
+  filter: drop-shadow(0 0 10px var(--glow));
+}
+
+@keyframes study-glow {
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.potion.is-poured .potion__bottle {
+  opacity: 0.55;
+}
+
+.potion__plank {
+  display: block;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, #9b6a44, #5a3820);
+  box-shadow: 0 5px 8px rgb(0 0 0 / 0.55);
+}
+
+.potion__tag {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(100% - 16px);
+  margin-top: 9px;
+  padding: 6px 6px 7px;
+  border-radius: 3px 3px 9px 9px;
+  background: linear-gradient(180deg, #efe0bf, #e0c896);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 3px 6px rgb(0 0 0 / 0.4);
+  rotate: -1.2deg;
+}
+
+.potion:nth-child(2n) .potion__tag {
+  rotate: 1.4deg;
+}
+
+.potion.is-poured .potion__tag {
+  outline: 2px dashed var(--glow);
+  outline-offset: 2px;
+}
+
+.potion__name {
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.15;
+  color: var(--burgundy);
+}
+
+.potion__skill {
+  margin-top: 3px;
+  font-family: var(--study-title);
+  font-weight: 600;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.potion__button:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---------- spellbook ---------- */
+
+.spellbook {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spellbook__title {
+  margin: 0 0 12px;
+  font-family: var(--study-title);
+  font-size: 1.1rem;
+  color: var(--candle);
+  text-align: center;
+}
+
+.spellbook__title span {
+  display: block;
+  font-family: var(--study-body);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--cream);
+  opacity: 0.8;
+}
+
+.spellbook__stand {
+  position: relative;
+  width: min(100%, 420px);
+  padding-bottom: 6px;
+}
+
+.spellbook__book {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 7px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #6e2230, #4a121b);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 0.55);
+  perspective: 1200px;
+}
+
+.spellbook__page {
+  min-height: 220px;
+  padding: 16px 14px;
+  background: linear-gradient(90deg, #e8d5b0, #f3e6c8);
+  color: var(--ink);
+}
+
+.spellbook__page--left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(90deg, #f3e6c8, #e2cda4);
+  box-shadow: inset -14px 0 16px -12px rgb(0 0 0 / 0.4);
+}
+
+.spellbook__page--right {
+  border-radius: 0 4px 4px 0;
+  box-shadow: inset 14px 0 16px -12px rgb(0 0 0 / 0.4);
+  transform-origin: 0 50%;
+  animation: study-page 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+@keyframes study-page {
+  from {
+    transform: rotateY(-95deg);
+    opacity: 0.3;
+  }
+}
+
+.sigil {
+  width: 74%;
+  max-width: 120px;
+  animation: study-swirl 40s linear infinite;
+}
+
+.spellbook__concept {
+  margin: 10px 0 0;
+  font-family: var(--study-title);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.spellbook__name {
+  margin: 0 0 6px;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--burgundy);
+}
+
+.spellbook__words {
+  margin: 0 0 8px;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.3rem;
+  color: var(--emerald);
+}
+
+.spellbook__text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.spellbook__lectern {
+  margin-top: -18px;
+}
+
+.spellbook__lectern svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.spellbook__nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.spellbook__turn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgb(229 184 75 / 0.6);
+  background: rgb(42 27 74 / 0.7);
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.spellbook__turn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.spellbook__turn:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 2px;
+}
+
+.spellbook__count {
+  font-style: italic;
+  font-size: 0.92rem;
+}
+
+/* the wand, resting at the foot of the lectern */
+.wand {
+  position: absolute;
+  left: -2%;
+  bottom: 2px;
+  z-index: 2;
+  width: 40%;
+}
+
+.wand__button {
+  display: block;
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  rotate: -6deg;
+  transition: transform 0.4s ease;
+}
+
+.wand__button svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wand__button:focus-visible {
+  outline: 2px solid var(--candle);
+}
+
+.wand__spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: study-twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes study-twinkle {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(20deg);
+  }
+}
+
+.wand.is-found .wand__button {
+  transform: translateY(-14px) rotate(-14deg);
+  filter: drop-shadow(0 0 10px #ffe08a);
+}
+
+.wand__note {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: max-content;
+  max-width: 240px;
+  margin: 4px 0 0;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--candle);
+}
+
+/* ---------- owl post ---------- */
+
+.owl-post {
+  padding: 40px 20px 150px;
+  text-align: center;
+  background: linear-gradient(180deg, transparent, #0d0820 60%);
+}
+
+.owl-post__perch {
+  display: inline-block;
+  width: 1px;
+  height: 1px;
+  margin-left: 6px;
+  vertical-align: top;
+}
+
+.owl-post__title {
+  margin: 0;
+  font-family: var(--study-title);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  color: var(--candle);
+}
+
+.owl-post__scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  max-width: 780px;
+  margin: 26px auto 0;
+}
+
+.owl-post__window {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 230px;
+  height: 270px;
+  border: 9px solid #3a3050;
+  border-bottom-width: 14px;
+  border-radius: 115px 115px 8px 8px;
+  background:
+    radial-gradient(circle at 64% 28%, #f3e9c6 0 20px, rgb(243 233 198 / 0.25) 21px, transparent 46px),
+    radial-gradient(1.4px 1.4px at 22% 30%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 38% 18%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 30% 56%, #fff 50%, transparent 52%),
+    linear-gradient(180deg, #1b2250, #0b1b33);
+  box-shadow: 0 0 40px rgb(59 91 169 / 0.35);
+}
+
+.owl-post__owl {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  width: 180px;
+  margin-top: 70px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.owl-post__owl svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.owl-post__owl:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.post-owl__head {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: study-owl 6s ease-in-out infinite;
+}
+
+@keyframes study-owl {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  70%,
+  82% {
+    transform: rotate(-10deg);
+  }
+}
+
+.owl-post__owl:hover .post-owl__letter {
+  transform: translateY(-3px);
+}
+
+.post-owl__letter {
+  transition: transform 0.3s ease;
+}
+
+.owl-post__cue {
+  margin-top: 4px;
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.25rem;
+  color: var(--candle);
+}
+
+.letter {
+  padding: 22px 26px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f3e6c8, #e8d5b0);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: 0 50%;
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.1),
+    visibility 0s linear 0.5s;
+}
+
+.letter.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.letter p {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.letter__greeting {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.5rem;
+  color: var(--burgundy);
+}
+
+.letter__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.letter__links a,
+.potion-card__link,
+.cauldron-dock__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: #f7e7bf;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.letter__links a:hover,
+.potion-card__link:hover,
+.cauldron-dock__link:hover {
+  background: #7a2430;
+}
+
+.letter__links a:focus-visible,
+.potion-card__link:focus-visible,
+.cauldron-dock__link:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 2px;
+}
+
+.letter__sign {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.6rem;
+  text-align: right;
+  color: var(--burgundy);
+}
+
+.letter__sign::before {
+  content: '— ';
+}
+
+/* ---------- potion card ---------- */
+
+.potion-card {
+  width: min(440px, calc(100vw - 28px));
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.potion-card::backdrop {
+  background: rgb(10 6 22 / 0.7);
+  backdrop-filter: blur(3px);
+}
+
+.potion-card[open] {
+  animation: study-card 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.1);
+}
+
+@keyframes study-card {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+.potion-card__sheet {
+  position: relative;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 26px 26px 22px;
+  border-radius: 8px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.4), transparent 60%),
+    linear-gradient(180deg, #f3e6c8, #e2cda4);
+  box-shadow:
+    inset 0 0 0 2px rgb(201 162 75 / 0.6),
+    inset 0 0 0 8px #efe0bf,
+    inset 0 0 0 9px rgb(139 94 60 / 0.4),
+    0 20px 50px rgb(0 0 0 / 0.55);
+  font-family: var(--study-body);
+  scrollbar-width: thin;
+}
+
+.potion-card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(91 26 34 / 0.12);
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+.potion-card__close:focus-visible {
+  outline: 2px solid var(--burgundy);
+}
+
+.potion-card__bottle {
+  float: right;
+  width: 70px;
+  height: 104px;
+  margin: 26px 4px 0 12px;
+}
+
+.potion-card__bottle svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.potion-card__kicker {
+  margin: 0;
+  font-family: var(--study-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b5e3c;
+}
+
+.potion-card__title {
+  margin: 4px 0 2px;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: var(--burgundy);
+}
+
+.potion-card__skill {
+  margin: 0 0 12px;
+  font-family: var(--study-title);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.potion-card__used {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-style: italic;
+}
+
+.potion-card__section {
+  clear: both;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed rgb(139 94 60 / 0.5);
+}
+
+.potion-card__section h3 {
+  margin: 0 0 6px;
+  font-family: var(--study-title);
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.potion-card__projects {
+  margin: 0 0 12px;
+  padding-left: 1.2em;
+}
+
+.potion-card__actions {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.potion-card__button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--burgundy);
+  background: var(--midnight);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+
+.potion-card__button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.potion-card__button--quiet {
+  background: transparent;
+  color: var(--burgundy);
+}
+
+.potion-card__button:focus-visible {
+  outline: 2px solid var(--candle);
+  outline-offset: 2px;
+}
+
+/* ---------- the cauldron dock ---------- */
+
+.cauldron-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.cauldron-dock > * {
+  pointer-events: auto;
+}
+
+.cauldron-dock__pot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 10px 8px 6px;
+  border-radius: 50%;
+  border: 2px solid rgb(229 184 75 / 0.6);
+  background: radial-gradient(circle at 50% 40%, rgb(229 184 75 / 0.22), rgb(18 10 36 / 0.94) 70%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.55);
+  cursor: pointer;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cauldron-dock__pot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cauldron-dock.is-over .cauldron-dock__pot {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 4px rgb(229 184 75 / 0.5),
+    0 0 30px rgb(229 184 75 / 0.6);
+}
+
+.cauldron-dock__pot.is-success {
+  animation: study-pulse 2s ease-in-out infinite;
+}
+
+@keyframes study-pulse {
+  50% {
+    box-shadow:
+      0 0 0 4px rgb(255 211 107 / 0.4),
+      0 0 34px rgb(255 211 107 / 0.7);
+  }
+}
+
+.cauldron-dock__pot:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.cauldron-dock__count {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: var(--cream);
+  font-family: var(--study-title);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cauldron__bubbles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: study-pop 1.6s ease-in-out infinite;
+}
+
+.cauldron__bubbles circle:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.cauldron__bubbles circle:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes study-pop {
+  0%,
+  100% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.cauldron__steam path {
+  animation: study-steam 3s ease-in-out infinite;
+}
+
+.cauldron__steam path:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.cauldron__steam path:nth-child(3) {
+  animation-delay: 2s;
+}
+
+@keyframes study-steam {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.cauldron-dock__panel {
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px 12px;
+  border-radius: 12px;
+  border: 2px solid #c9a24b;
+  background: linear-gradient(180deg, #f3e6c8, #e6d1a8);
+  color: var(--ink);
+  box-shadow: 0 14px 32px rgb(0 0 0 / 0.55);
+  font-family: var(--study-body);
+}
+
+.cauldron-dock__panel[hidden] {
+  display: none;
+}
+
+.cauldron-dock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cauldron-dock__head h2 {
+  margin: 0;
+  font-family: var(--study-title);
+  font-size: 1rem;
+  color: var(--burgundy);
+}
+
+.cauldron-dock__close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(91 26 34 / 0.1);
+  color: var(--burgundy);
+  cursor: pointer;
+}
+
+.cauldron-dock__slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cauldron-dock__slots li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 6px;
+  border: 2px dashed #b89a6a;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.cauldron-dock__slots li.is-filled {
+  border-style: solid;
+  background: rgb(255 255 255 / 0.4);
+}
+
+.cauldron-dock__potion {
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: var(--burgundy);
+}
+
+.cauldron-dock__skill {
+  font-family: var(--study-title);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cauldron-dock__empty {
+  font-style: italic;
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.cauldron-dock__result {
+  margin: 10px 0 4px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.cauldron-dock__result p {
+  margin: 0 0 6px;
+}
+
+.cauldron-dock__brewing {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-size: 1.25rem;
+  color: var(--emerald);
+}
+
+.cauldron-dock__project {
+  font-family: var(--study-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--burgundy);
+}
+
+.cauldron-dock__clear {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8b5e3c;
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- the study opens: a flutter of pages and ink sparkles ---------- */
+
+.study__flip {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  perspective: 1400px;
+}
+
+.study__flip span {
+  position: absolute;
+  top: 22%;
+  left: 50%;
+  width: min(36vw, 420px);
+  height: 56vh;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(90deg, #d9c49a, #f3e6c8);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  transform-origin: 0 50%;
+  animation: study-flip 0.55s ease-in both;
+}
+
+.study__flip span:nth-child(1) {
+  animation-delay: 0.3s;
+}
+
+.study__flip span:nth-child(2) {
+  animation-delay: 0.42s;
+}
+
+.study__flip span:nth-child(3) {
+  animation-delay: 0.54s;
+}
+
+@keyframes study-flip {
+  0% {
+    transform: rotateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(-178deg);
+    opacity: 0;
+  }
+}
+
+.study__flip i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffe08a;
+  box-shadow: 0 0 10px 3px rgb(201 182 255 / 0.7);
+  opacity: 0;
+  animation: study-ink 1s ease-out calc(0.6s + var(--d)) both;
+}
+
+@keyframes study-ink {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(0) scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(32vmin) scale(0.4);
+  }
+}
+
+/* ---------- phones ---------- */
+
+@media (max-width: 719px) {
+  .hall__window {
+    bottom: 22%;
+    height: 46%;
+    opacity: 0.55;
+  }
+
+  .hall__window--left {
+    left: -12%;
+  }
+
+  .hall__window--right {
+    right: -12%;
+  }
+
+  .hall__head {
+    top: 104px;
+  }
+
+  .creature {
+    width: 27vw;
+  }
+
+  .creature__school {
+    font-size: 0.78rem;
+  }
+
+  .hall__hint {
+    display: none;
+  }
+
+  .quest {
+    top: 60px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  /* one compact, scrollable row of quests; the title stays for screen readers */
+  .quest__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .quest__options {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quest__option {
+    flex: none;
+    min-height: 40px;
+    padding: 5px 12px;
+    font-size: 0.86rem;
+  }
+
+  .quest__note {
+    display: none;
+  }
+
+  .shelf {
+    scroll-margin-top: 130px;
+  }
+
+  .shelf__body {
+    padding: 16px 6px 8px;
+    border-width: 7px;
+  }
+
+  .shelf__body--book {
+    grid-template-columns: 1fr;
+  }
+
+  .shelf__potions {
+    justify-content: center;
+  }
+
+  .potion {
+    width: 96px;
+  }
+
+  .potion__name {
+    font-size: 0.82rem;
+  }
+
+  .shelf__emblem {
+    width: 54px;
+  }
+
+  .owl-post__scene {
+    grid-template-columns: 1fr;
+  }
+
+  .owl-post__window {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .owl-post__owl {
+    width: 160px;
+  }
+
+  .cauldron-dock {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .cauldron-dock__pot {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* ---------- calm version (reduced motion) ---------- */
+
+.study--calm *,
+.study--calm *::before,
+.study--calm *::after {
+  animation: none !important;
+  transition-duration: 0.01s !important;
+}
+
+.study--calm .hall__candles .candle__flame,
+.study--calm .hall__candles .candle__glow,
+.study--calm .candle.is-lit .candle__flame {
+  opacity: 1;
+  scale: 1;
+}
+
+.study--calm .hall__candles .candle__glow {
+  opacity: 0.4;
+}
+
+.study--calm .hall__trails {
+  clip-path: none;
+}
+
+.study--calm .hall__creatures li {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study *,
+  .study *::before,
+  .study *::after {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+}

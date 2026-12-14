@@ -1,0 +1,1544 @@
+/* Chapter 5: Beyond Code, the Secret Garden. Lilies bloom for achievements; daisies for hobbies. */
+
+.chapter-shell[data-chapter='garden'] .chapter-shell__main {
+  display: block;
+  padding: 0;
+  place-items: normal;
+}
+
+.chapter-shell[data-chapter='garden'] {
+  scrollbar-color: #9b8ac4 #e9f0dc;
+}
+
+.garden {
+  --blush: #e8a0b4;
+  --lily: #d6537a;
+  --lily-deep: #a8365c;
+  --wisteria: #b9a7e0;
+  --lavender: #9b8ac4;
+  --daisy: #f6efd9;
+  --leaf: #5f8a4b;
+  --sage: #a8b88f;
+  --gold: #f2c879;
+  --ink: #3b2f3f;
+  --g-title: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --g-body: 'Lora', Georgia, serif;
+  --g-hand: var(--font-hand, 'Caveat', cursive);
+  position: relative;
+  width: 100%;
+  font-family: var(--g-body);
+  color: var(--ink);
+  background: #76a05a;
+}
+
+/* ---------- the wisteria arch ---------- */
+
+.arch-scene {
+  --arch-w: min(88vw, calc(76dvh * 0.769), 620px);
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.arch-scene > * {
+  position: absolute;
+}
+
+.arch-scene__beyond {
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(180deg, #fff4dc 0%, #fbe6c4 44%, #d9e6b8 60%, #a9c88a 74%, #86ad68 100%);
+}
+
+.arch-scene__beyond > span {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.arch-scene__sun {
+  left: 50%;
+  top: 30%;
+  width: 70vmin;
+  height: 70vmin;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgb(255 236 186 / 0.95), rgb(242 200 121 / 0.35) 40%, transparent 70%);
+  animation: garden-breathe 8s ease-in-out infinite;
+}
+
+@keyframes garden-breathe {
+  50% {
+    opacity: 0.75;
+    scale: 1.05;
+  }
+}
+
+.arch-scene__bloom {
+  height: 9%;
+  filter: blur(10px);
+  opacity: 0.85;
+}
+
+.arch-scene__bloom--a {
+  left: 30%;
+  top: 58%;
+  width: 18%;
+  background: radial-gradient(ellipse, #e8a0b4 0 40%, transparent 72%);
+}
+
+.arch-scene__bloom--b {
+  left: 46%;
+  top: 61%;
+  width: 14%;
+  background: radial-gradient(ellipse, #b9a7e0 0 40%, transparent 72%);
+}
+
+.arch-scene__bloom--c {
+  left: 56%;
+  top: 57%;
+  width: 16%;
+  background: radial-gradient(ellipse, #f2c879 0 40%, transparent 72%);
+}
+
+.arch-scene__beyond .arch-scene__lawn {
+  left: 25%;
+  right: 25%;
+  top: 66%;
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, #b6d395, #8bb26c);
+  opacity: 0.8;
+}
+
+/* golden light falling through the leaves */
+.sunbeams {
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sunbeams i {
+  position: absolute;
+  top: -20%;
+  width: 12vw;
+  min-width: 60px;
+  height: 140%;
+  background: linear-gradient(180deg, rgb(255 242 204 / 0.7), rgb(255 242 204 / 0) 75%);
+  transform: rotate(20deg);
+  transform-origin: top center;
+  mix-blend-mode: screen;
+  animation: garden-beam 9s ease-in-out infinite;
+}
+
+.sunbeams i:nth-child(1) {
+  left: 26%;
+}
+
+.sunbeams i:nth-child(2) {
+  left: 46%;
+  width: 7vw;
+  animation-delay: -3s;
+}
+
+.sunbeams i:nth-child(3) {
+  left: 62%;
+  animation-delay: -6s;
+}
+
+@keyframes garden-beam {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.arch-scene__hedge {
+  bottom: 13%;
+  z-index: 1;
+  width: calc(50% - var(--arch-w) * 0.36);
+  height: calc(var(--arch-w) * 0.78);
+  background:
+    radial-gradient(circle at 30% 30%, rgb(140 180 100 / 0.55) 0 5px, transparent 6px) 0 0 / 26px 24px,
+    radial-gradient(circle at 70% 60%, rgb(40 70 30 / 0.35) 0 6px, transparent 7px) 0 0 / 31px 27px,
+    linear-gradient(180deg, #5f8a4b, #3f6431);
+  box-shadow: inset 0 -30px 40px rgb(20 40 15 / 0.35);
+  /* a soft, clipped hedge top */
+  mask:
+    radial-gradient(circle at 50% 100%, #000 70%, transparent 71%) 0 0 / 46px 30px repeat-x,
+    linear-gradient(#000, #000) 0 26px / 100% calc(100% - 26px) no-repeat;
+}
+
+.arch-scene__hedge--left {
+  left: 0;
+  border-radius: 0 18px 0 0;
+}
+
+.arch-scene__hedge--right {
+  right: 0;
+  border-radius: 18px 0 0 0;
+}
+
+.arch-scene__arch {
+  left: 50%;
+  bottom: 13%;
+  z-index: 3;
+  width: var(--arch-w);
+  aspect-ratio: 400 / 520;
+  translate: -50% 0;
+}
+
+.arch {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arch__wisteria {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: garden-sway 5.5s ease-in-out var(--sway-delay, 0s) infinite alternate;
+}
+
+@keyframes garden-sway {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* the vine curtain parts as the visitor arrives */
+.arch__curtain {
+  transform-box: fill-box;
+  animation: garden-part 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.6s backwards;
+}
+
+.arch__curtain--left {
+  transform-origin: 0 0;
+  transform: scaleX(0.3) skewY(4deg);
+}
+
+.arch__curtain--right {
+  transform-origin: 100% 0;
+  transform: scaleX(0.3) skewY(-4deg);
+}
+
+@keyframes garden-part {
+  from {
+    transform: none;
+  }
+}
+
+/* the hanging sign with the chapter's name */
+.arch-sign {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  z-index: 3;
+  max-width: 64%;
+  padding: 10px clamp(14px, 3vw, 26px) 12px;
+  translate: -50% 0;
+  border-radius: 999px / 70%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.7), transparent 70%),
+    var(--daisy);
+  box-shadow:
+    inset 0 0 0 2px #fff8ea,
+    inset 0 0 0 4px var(--wisteria),
+    0 10px 24px rgb(60 40 60 / 0.3);
+  text-align: center;
+  transform-origin: 50% -30px;
+  animation: garden-swing 6s ease-in-out infinite;
+}
+
+/* the two cords it hangs from */
+.arch-sign::before,
+.arch-sign::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: calc(var(--arch-w) * 0.05);
+  background: #7a6548;
+}
+
+.arch-sign::before {
+  left: 28%;
+  rotate: 14deg;
+  transform-origin: bottom;
+}
+
+.arch-sign::after {
+  right: 28%;
+  rotate: -14deg;
+  transform-origin: bottom;
+}
+
+@keyframes garden-swing {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.arch-sign__kicker {
+  margin: 0;
+  font-size: clamp(0.66rem, 1.6vw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+
+.arch-sign__title {
+  margin: 0;
+  font-family: var(--g-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4.6vw, 3rem);
+  line-height: 1.08;
+  white-space: nowrap;
+  color: var(--lily-deep);
+}
+
+.arch-sign__title:focus {
+  outline: none;
+}
+
+.arch-sign__title:focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+.arch-sign__perch {
+  position: absolute;
+  top: 0;
+  right: 10%;
+  width: 1px;
+  height: 1px;
+}
+
+/* the silver lily, half hidden behind the right pillar */
+.silver-lily {
+  position: absolute;
+  left: 83%;
+  bottom: 0;
+  z-index: 1;
+  width: 19%;
+}
+
+.silver-lily__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.silver-lily__button svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px rgb(190 205 255 / 0.9));
+  animation: garden-shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes garden-shimmer {
+  50% {
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px rgb(190 205 255 / 0.6));
+  }
+}
+
+.silver-lily__button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.silver-lily.is-found .silver-lily__button {
+  transform: translateX(30%) translateY(-6%);
+}
+
+.silver-lily__note {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: max-content;
+  max-width: min(220px, 60vw);
+  margin: 0 0 6px;
+  font-family: var(--g-hand);
+  font-size: 1.2rem;
+  line-height: 1.15;
+  color: #4b3d73;
+}
+
+.silver-lily__note:not(:empty) {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgb(246 239 217 / 0.95);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.2);
+}
+
+.arch-scene__ground {
+  inset: auto 0 0;
+  z-index: 2;
+  height: 15%;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 0%, rgb(255 240 200 / 0.35), transparent 70%),
+    linear-gradient(180deg, #7fa35e, #5f8a4b);
+}
+
+.stepping-stone {
+  position: absolute;
+  left: calc(50% + var(--zig, 0px));
+  bottom: calc(8% + var(--s) * 18%);
+  width: calc(var(--arch-w) * (0.2 - var(--s) * 0.025));
+  height: calc(var(--arch-w) * (0.055 - var(--s) * 0.006));
+  translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e3dacb, #b9ae9c);
+  box-shadow: 0 3px 0 #8f8470;
+}
+
+.stepping-stone:nth-child(odd) {
+  --zig: 9px;
+}
+
+.stepping-stone:nth-child(even) {
+  --zig: -9px;
+}
+
+.arch-scene__clump {
+  bottom: 22%;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.arch-scene__clump svg {
+  width: clamp(46px, 6vw, 84px);
+  height: auto;
+  overflow: visible;
+}
+
+.arch-scene__clump--left {
+  left: 3%;
+}
+
+.arch-scene__clump--right {
+  right: 3%;
+}
+
+.arch-scene__enter {
+  left: 50%;
+  bottom: 18px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  translate: -50% 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--daisy);
+  color: var(--lily-deep);
+  font-family: var(--g-title);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgb(40 60 30 / 0.35);
+  cursor: pointer;
+}
+
+.arch-scene__enter:hover {
+  background: #fff8ea;
+}
+
+.arch-scene__enter:focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+.arch-scene__enter-arrow {
+  display: inline-block;
+  animation: garden-bob 1.8s ease-in-out infinite;
+}
+
+@keyframes garden-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ---------- flowers (shared by the beds and the arch) ---------- */
+
+.lily__petal,
+.daisy__petal,
+.lily__stamens {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 1s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.lily__petal {
+  transform: rotate(calc(var(--r) * 0.1)) scale(0.58, 0.95);
+}
+
+.lily__petal--back {
+  filter: brightness(0.92);
+}
+
+.lily__petal:nth-of-type(3),
+.lily__petal:nth-of-type(4) {
+  transition-delay: 80ms;
+}
+
+.lily__petal:nth-of-type(5),
+.lily__petal:nth-of-type(6) {
+  transition-delay: 160ms;
+}
+
+.lily__stamens {
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    transform 0.8s ease 0.35s,
+    opacity 0.6s ease 0.35s;
+}
+
+.lily__glow {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.daisy__petal {
+  transform: rotate(calc(var(--r) * 0.12)) scale(0.55, 0.7);
+}
+
+.is-bloomed .lily__petal,
+.is-open-static .lily__petal,
+.is-bloomed .daisy__petal,
+.is-open-static .daisy__petal {
+  transform: rotate(var(--r));
+}
+
+.is-bloomed .lily__stamens,
+.is-open-static .lily__stamens {
+  opacity: 1;
+  transform: none;
+}
+
+.is-bloomed .lily__glow,
+.is-open-static .lily__glow {
+  opacity: 0.5;
+}
+
+.flower.is-open .lily__glow {
+  opacity: 0.95;
+}
+
+/* ---------- the flowerbeds ---------- */
+
+.beds {
+  position: relative;
+  overflow: clip;
+  padding: 72px clamp(14px, 4vw, 48px) 96px;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 70px, transparent 70px 140px),
+    linear-gradient(180deg, #86ad68 0%, #7aa55d 40%, #6e9a52 100%);
+}
+
+.beds .sunbeams {
+  position: absolute;
+  z-index: 0;
+}
+
+.leaf-shadows {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 9% 6% at 12% 18%, rgb(30 55 25 / 0.28), transparent 70%),
+    radial-gradient(ellipse 7% 5% at 22% 26%, rgb(30 55 25 / 0.22), transparent 70%),
+    radial-gradient(ellipse 10% 7% at 82% 14%, rgb(30 55 25 / 0.26), transparent 70%),
+    radial-gradient(ellipse 8% 5% at 90% 24%, rgb(30 55 25 / 0.2), transparent 70%),
+    radial-gradient(ellipse 9% 6% at 8% 78%, rgb(30 55 25 / 0.24), transparent 70%),
+    radial-gradient(ellipse 11% 7% at 88% 82%, rgb(30 55 25 / 0.24), transparent 70%),
+    radial-gradient(ellipse 7% 4% at 54% 92%, rgb(30 55 25 / 0.18), transparent 70%);
+  filter: blur(8px);
+  animation: garden-dapple 16s ease-in-out infinite alternate;
+}
+
+@keyframes garden-dapple {
+  to {
+    transform: translate(2.5%, 1.5%) rotate(1deg);
+  }
+}
+
+.beds__head {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  margin: 0 auto 36px;
+  padding: 16px 26px;
+  border-radius: 20px;
+  background: rgb(246 239 217 / 0.94);
+  box-shadow: 0 10px 24px rgb(30 50 20 / 0.25);
+  text-align: center;
+}
+
+.beds__title {
+  margin: 0;
+  font-family: var(--g-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  color: var(--lily-deep);
+}
+
+.beds__title:focus {
+  outline: none;
+}
+
+.beds__title:focus-visible {
+  outline: 3px solid var(--lavender);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.beds__intro {
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+
+.beds__ring {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 290px) minmax(0, 1fr);
+  grid-template-areas:
+    'awards bath hackathons'
+    'workshops bath hobbies';
+  gap: 56px 34px;
+  align-items: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 30px 0;
+}
+
+/* the gravel path that circles the birdbath */
+.beds__path {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.beds__path ellipse {
+  fill: none;
+  stroke: #e8dcc0;
+  stroke-width: 58;
+  vector-effect: non-scaling-stroke;
+}
+
+.beds__path .beds__pebbles {
+  stroke: #c9b791;
+  stroke-width: 5;
+  stroke-dasharray: 1 13;
+  stroke-linecap: round;
+}
+
+.bed--awards {
+  grid-area: awards;
+}
+
+/* a bed with an open label rises above its neighbours and the birdbath */
+.bed:has(.flower.is-open) {
+  z-index: 6;
+}
+
+.bed--hackathons {
+  grid-area: hackathons;
+}
+
+.bed--workshops {
+  grid-area: workshops;
+}
+
+.bed--hobbies {
+  grid-area: hobbies;
+}
+
+.bed {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bed__sign {
+  position: relative;
+  z-index: 3;
+  margin: 0 0 10px;
+  padding: 5px 16px 7px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #c99a6a, #a87850);
+  color: #fff7e6;
+  font-family: var(--g-hand);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 4px 10px rgb(40 30 20 / 0.3);
+  rotate: -2deg;
+}
+
+.bed:nth-of-type(2n) .bed__sign {
+  rotate: 2deg;
+}
+
+.bed__soil {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  padding: 0 10px 18px;
+}
+
+/* the mound of earth, edged with a little hedge */
+.bed__soil::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 58%;
+  border-radius: 50% / 42%;
+  background:
+    radial-gradient(circle at 30% 40%, rgb(0 0 0 / 0.18) 0 2px, transparent 3px) 0 0 / 18px 14px,
+    radial-gradient(ellipse at 50% 30%, #81613f, #5d4330 75%);
+  box-shadow:
+    inset 0 8px 16px rgb(0 0 0 / 0.35),
+    0 0 0 7px #6e9a55,
+    0 0 0 10px #4f7a3e,
+    0 12px 20px rgb(20 40 15 / 0.3);
+}
+
+.bed__flowers {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* low greenery and tiny blossoms along the top of the mound */
+.bed__soil::after {
+  content: '';
+  position: absolute;
+  inset: auto 4% calc(58% - 34px);
+  height: 52px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+    radial-gradient(circle at 50% 50%, #f6c4d2 0 3.5px, transparent 4.5px) 6px 10px / 58px 30px,
+    radial-gradient(circle at 50% 50%, #d6cbf0 0 3.5px, transparent 4.5px) 30px 4px / 66px 30px,
+    radial-gradient(circle at 50% 50%, #f6efd9 0 3px, transparent 4px) 44px 18px / 48px 30px,
+    radial-gradient(ellipse 13px 20px at 50% 100%, #7fa35e 0 96%, transparent) 0 14px / 26px 38px repeat-x,
+    radial-gradient(ellipse 11px 17px at 50% 100%, #5f8a4b 0 96%, transparent) 13px 20px / 22px 32px repeat-x;
+  pointer-events: none;
+}
+
+.bed__empty {
+  position: absolute;
+  inset: auto 10% 22%;
+  margin: 0;
+  font-style: italic;
+  text-align: center;
+  color: var(--daisy);
+}
+
+/* ---------- a single flower ---------- */
+
+.flower {
+  position: relative;
+  width: 128px;
+}
+
+.flower.is-open {
+  z-index: 20;
+}
+
+.flower__button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+}
+
+.flower__button svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: garden-flower 5s ease-in-out calc(var(--i, 0) * -1.3s) infinite alternate;
+}
+
+@keyframes garden-flower {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+.flower__button:focus-visible {
+  outline: 3px solid var(--daisy);
+  outline-offset: 2px;
+}
+
+/* a little glimmer on each bud says "tap me" */
+.flower:not(.is-bloomed) .flower__button::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow: 0 0 10px 4px rgb(242 200 121 / 0.75);
+  animation: garden-glimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes garden-glimmer {
+  0%,
+  100% {
+    opacity: 0.25;
+    scale: 0.7;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* water drops from the fairy's can */
+.flower__drops {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 44px;
+  height: 60px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.flower__drops i {
+  position: absolute;
+  top: 0;
+  left: calc(4px + var(--d) * 8px);
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: #8cc3c9;
+  box-shadow: inset -1px -1px 0 rgb(255 255 255 / 0.6);
+  opacity: 0;
+}
+
+.flower.is-watering .flower__drops i {
+  animation: garden-drop 0.55s ease-in calc(var(--d) * 90ms) 2;
+}
+
+@keyframes garden-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(46px);
+  }
+}
+
+/* the parchment label that rises from the flower's centre */
+.flower__label {
+  position: absolute;
+  left: 50%;
+  bottom: 62%;
+  z-index: 10;
+  width: min(230px, 84vw);
+  padding: 12px 14px 13px;
+  translate: calc(-50% + var(--nudge, 0px)) 0;
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.65), transparent 70%),
+    linear-gradient(180deg, #fbf3e1, #f1e2c2);
+  box-shadow:
+    inset 0 0 0 1px #e2cfa5,
+    inset 0 0 0 4px #fbf3e1,
+    inset 0 0 0 5px rgb(214 83 122 / 0.3),
+    0 12px 26px rgb(40 30 20 / 0.35);
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(40px) scale(0.3);
+  transform-origin: 50% 100%;
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    visibility 0s linear 0.5s;
+}
+
+.flower.is-open .flower__label {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.flower.is-budding .flower__label {
+  box-shadow:
+    inset 0 0 0 1px #e2cfa5,
+    inset 0 0 0 4px #fbf3e1,
+    0 12px 26px rgb(40 30 20 / 0.35);
+  outline: 2px dashed rgb(155 138 196 / 0.7);
+  outline-offset: -7px;
+}
+
+.flower__kicker {
+  margin: 0;
+  font-family: var(--g-hand);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: var(--lily);
+}
+
+.flower--daisy .flower__kicker {
+  color: #6f5ba7;
+}
+
+.flower__title {
+  margin: 2px 0 4px;
+  font-family: var(--g-title);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.flower__detail {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.flower__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--lily-deep);
+  color: #fff7f2;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.flower__link:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 2px;
+}
+
+/* ---------- the birdbath ---------- */
+
+.beds__bath {
+  position: relative;
+  z-index: 2;
+  grid-area: bath;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.beds__splash {
+  display: block;
+  width: clamp(200px, 22vw, 270px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  cursor: pointer;
+}
+
+.beds__splash:focus-visible {
+  outline: 3px solid var(--daisy);
+  outline-offset: 4px;
+}
+
+.birdbath {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.birdbath__ripple {
+  stroke-width: 1.3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: garden-ripple 4.5s ease-out infinite;
+}
+
+.birdbath__ripple:nth-child(2) {
+  animation-delay: 1.5s;
+}
+
+.birdbath__ripple:nth-child(3) {
+  animation-delay: 3s;
+}
+
+@keyframes garden-ripple {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.is-splash-a .birdbath__ripple {
+  animation: garden-splash-a 0.9s ease-out 1;
+}
+
+.is-splash-b .birdbath__ripple {
+  animation: garden-splash-b 0.9s ease-out 1;
+}
+
+.is-splash-a .birdbath__ripple:nth-child(2),
+.is-splash-b .birdbath__ripple:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.is-splash-a .birdbath__ripple:nth-child(3),
+.is-splash-b .birdbath__ripple:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes garden-splash-a {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+@keyframes garden-splash-b {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+.birdbath__head {
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+  animation: garden-drink 7s ease-in-out infinite;
+}
+
+@keyframes garden-drink {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  70%,
+  80% {
+    transform: rotate(38deg) translate(2px, 4px);
+  }
+}
+
+.birdbath__bird {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.is-splash-a .birdbath__bird {
+  animation: garden-hop-a 0.6s ease-out;
+}
+
+.is-splash-b .birdbath__bird {
+  animation: garden-hop-b 0.6s ease-out;
+}
+
+@keyframes garden-hop-a {
+  40% {
+    transform: translateY(-14px) rotate(-8deg);
+  }
+}
+
+@keyframes garden-hop-b {
+  40% {
+    transform: translateY(-14px) rotate(-8deg);
+  }
+}
+
+.beds__perch {
+  position: absolute;
+  top: 18%;
+  left: 78%;
+  width: 1px;
+  height: 1px;
+}
+
+.beds__count {
+  margin: 0;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: rgb(246 239 217 / 0.94);
+  font-family: var(--g-hand);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--lily-deep);
+  box-shadow: 0 4px 10px rgb(30 50 20 / 0.2);
+}
+
+.beds__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lily-deep);
+  color: #fff7f2;
+  font-family: var(--g-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgb(60 20 40 / 0.3);
+}
+
+.beds__all:hover {
+  background: #922c4f;
+}
+
+.beds__all:focus-visible {
+  outline: 3px solid var(--daisy);
+  outline-offset: 3px;
+}
+
+/* ---------- butterflies and a bee ---------- */
+
+.flutter,
+.buzz {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.flutter {
+  width: 34px;
+}
+
+.flutter svg,
+.buzz svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.flutter--a {
+  animation: garden-flight-a 26s ease-in-out infinite;
+}
+
+.flutter--b {
+  width: 28px;
+  animation: garden-flight-b 31s ease-in-out -9s infinite;
+}
+
+.flutter--c {
+  width: 24px;
+  animation: garden-flight-c 23s ease-in-out -15s infinite;
+}
+
+@keyframes garden-flight-a {
+  0% {
+    translate: -5vw 220px;
+  }
+  25% {
+    translate: 28vw 120px;
+  }
+  50% {
+    translate: 52vw 300px;
+  }
+  75% {
+    translate: 80vw 160px;
+  }
+  100% {
+    translate: 106vw 240px;
+  }
+}
+
+@keyframes garden-flight-b {
+  0% {
+    translate: 104vw 560px;
+  }
+  30% {
+    translate: 70vw 440px;
+  }
+  60% {
+    translate: 34vw 620px;
+  }
+  100% {
+    translate: -6vw 480px;
+  }
+}
+
+@keyframes garden-flight-c {
+  0% {
+    translate: 20vw 900px;
+  }
+  40% {
+    translate: 46vw 760px;
+  }
+  70% {
+    translate: 72vw 860px;
+  }
+  100% {
+    translate: 96vw 700px;
+  }
+}
+
+.butterfly__wing {
+  transform-box: fill-box;
+  animation: garden-flap 0.32s ease-in-out infinite alternate;
+}
+
+.butterfly__wing--left {
+  transform-origin: 100% 50%;
+}
+
+.butterfly__wing--right {
+  transform-origin: 0% 50%;
+}
+
+@keyframes garden-flap {
+  to {
+    transform: scaleX(0.25);
+  }
+}
+
+.buzz {
+  width: 26px;
+  animation: garden-buzz 14s ease-in-out infinite;
+}
+
+@keyframes garden-buzz {
+  0%,
+  100% {
+    translate: 18vw 360px;
+  }
+  20% {
+    translate: 24vw 330px;
+  }
+  45% {
+    translate: 60vw 380px;
+  }
+  60% {
+    translate: 66vw 340px;
+  }
+  80% {
+    translate: 40vw 420px;
+  }
+}
+
+.bee__wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: garden-hum 0.12s linear infinite alternate;
+}
+
+@keyframes garden-hum {
+  to {
+    transform: scaleY(0.55);
+  }
+}
+
+/* ---------- the garden gate ---------- */
+
+.garden-gate {
+  position: relative;
+  padding: 30px 20px 150px;
+  text-align: center;
+  color: var(--daisy);
+  background: linear-gradient(180deg, #6e9a52 0%, #557f43 35%, #3f6431 100%);
+}
+
+.gate {
+  display: block;
+  width: min(300px, 76vw);
+  height: auto;
+  margin: 0 auto;
+}
+
+.gate__ajar {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  transform: scaleX(0.72) skewY(-5deg);
+}
+
+.garden-gate__title {
+  margin: 18px 0 6px;
+  font-family: var(--g-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #fff7e6;
+}
+
+.garden-gate__perch {
+  display: inline-block;
+  width: 1px;
+  height: 1px;
+  margin-left: 6px;
+  vertical-align: top;
+}
+
+.garden-gate__text {
+  max-width: 520px;
+  margin: 0 auto 18px;
+  line-height: 1.55;
+}
+
+.garden-gate__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.garden-gate__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--daisy);
+  color: var(--lily-deep);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgb(10 25 10 / 0.3);
+}
+
+.garden-gate__links a:hover {
+  background: #fff8ea;
+}
+
+.garden-gate__links a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- falling petals ---------- */
+
+.garden__petals {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.garden__petals i {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: calc(13px * var(--s));
+  height: calc(9px * var(--s));
+  border-radius: 80% 0 80% 0;
+  background: var(--c);
+  opacity: 0.85;
+  animation: garden-fall var(--d) linear var(--t) infinite backwards;
+}
+
+@keyframes garden-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(3vw, 26vh) rotate(140deg);
+  }
+  50% {
+    transform: translate(-1vw, 52vh) rotate(260deg);
+  }
+  75% {
+    transform: translate(4vw, 78vh) rotate(400deg);
+  }
+  100% {
+    transform: translate(1vw, 108vh) rotate(540deg);
+  }
+}
+
+/* ---------- middle widths and phones ---------- */
+
+@media (max-width: 959px) {
+  .beds__ring {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'bath bath'
+      'awards hackathons'
+      'workshops hobbies';
+    gap: 44px 20px;
+  }
+}
+
+@media (max-width: 719px) {
+  .arch-scene {
+    --arch-w: min(92vw, calc(70dvh * 0.769));
+  }
+
+  .arch-scene__arch {
+    bottom: 16%;
+  }
+
+  .arch-scene__hedge {
+    bottom: 16%;
+  }
+
+  .arch-scene__ground {
+    height: 18%;
+  }
+
+  .arch-scene__clump {
+    bottom: 34%;
+  }
+
+  .arch-scene__clump svg {
+    width: 40px;
+  }
+
+  .arch-sign {
+    top: 19%;
+    padding: 8px 14px 10px;
+  }
+
+  .silver-lily {
+    left: 84%;
+    width: 17%;
+  }
+
+  .beds {
+    padding: 84px 12px 80px;
+  }
+
+  .beds__head {
+    padding: 14px 16px;
+  }
+
+  .beds__ring {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'bath' 'awards' 'hackathons' 'workshops' 'hobbies';
+    gap: 40px;
+  }
+
+  /* a straight gravel walk instead of the ring */
+  .beds__path {
+    display: none;
+  }
+
+  .beds__ring::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 48px;
+    translate: -50% 0;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle, #c9b791 0 2px, transparent 3px) 0 0 / 14px 16px,
+      #e8dcc0;
+  }
+
+  .flower {
+    width: 112px;
+  }
+}
+
+/* ---------- calm version (reduced motion) ---------- */
+
+.garden--calm *,
+.garden--calm *::before,
+.garden--calm *::after {
+  animation: none !important;
+  transition-duration: 0.01s !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garden *,
+  .garden *::before,
+  .garden *::after {
+    animation-duration: 0.01s !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+  }
+}

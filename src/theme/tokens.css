@@ -1,0 +1,137 @@
+/*
+ * Design tokens.
+ * :root holds the book palette and shared scales. Each Magical chapter sets its own
+ * variables on its root element via [data-chapter="..."]; chapters crossfade between them.
+ */
+
+:root {
+  /* Book palette */
+  --c-burgundy: #5b1a22;
+  --c-gold: #c9a24b;
+  --c-leather: #5a3820;
+  --c-parchment: #e8d5b0;
+  --c-moss: #4a5d3a;
+  --c-ink: #2b1b12;
+
+  /* Derived neutrals for the Professional layout */
+  --c-paper: #faf4e8;
+  --c-paper-deep: #f2e7d1;
+  --c-ink-soft: #5c4636;
+  --c-gold-deep: #7a5c1a; /* gold dark enough for text on paper and cream cards (AA, 4.5:1+) */
+  --c-line: rgb(43 27 18 / 0.14);
+
+  /* Fonts (always with fallbacks) */
+  --font-cover: 'Cinzel Decorative', 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-book: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'EB Garamond', Garamond, Georgia, serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Scales */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 1px 2px rgb(43 27 18 / 0.06), 0 8px 24px rgb(43 27 18 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(43 27 18 / 0.08), 0 16px 40px rgb(43 27 18 / 0.12);
+  --focus-ring: 0 0 0 3px var(--c-paper), 0 0 0 5px var(--c-burgundy);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 300ms;
+  --dur-slow: 700ms;
+}
+
+/* ---------- Per-chapter tokens (Magical mode) ---------- */
+
+[data-chapter] {
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    color var(--dur-slow) var(--ease-out);
+}
+
+[data-chapter='about'] {
+  --ch-1: #f4c6d0; /* blush */
+  --ch-2: #fff6ea; /* cream */
+  --ch-3: #c9b6e4; /* lilac */
+  --ch-4: #e6c27a; /* soft gold */
+  --ch-font-heading: 'Dancing Script', 'Quicksand', cursive;
+  --ch-font-accent: 'Quicksand', 'Nunito', var(--font-sans);
+}
+
+[data-chapter='forest'] {
+  --ch-1: #a8b88f; /* sage */
+  --ch-2: #5e7547; /* moss */
+  --ch-3: #f3e9d2; /* cream */
+  --ch-4: #d9833b; /* fox */
+  --ch-5: #e7a0a8; /* blossom */
+  --ch-6: #9c8ac7; /* lavender */
+  --ch-7: #cfe0d8; /* mist */
+  --ch-font-heading: 'Playfair Display', Georgia, serif;
+  --ch-heading-style: italic;
+}
+
+[data-chapter='pirate'] {
+  --ch-1: #0f4c5c; /* teal */
+  --ch-2: #1fa39a; /* jade */
+  --ch-3: #f28c38; /* sunset */
+  --ch-4: #d4a64a; /* gold */
+  --ch-5: #5a3820; /* wood */
+  --ch-6: #0b1b33; /* night */
+  --ch-font-heading: 'Pirata One', 'IM Fell English', Georgia, serif;
+}
+
+[data-chapter='wizard'] {
+  --ch-1: #2a1b4a; /* midnight */
+  --ch-2: #5b1a22; /* burgundy */
+  --ch-3: #e5b84b; /* candle */
+  --ch-4: #1f7a5a; /* emerald */
+  --ch-5: #3b5ba9; /* arcane blue */
+  --ch-6: #d6336c; /* magenta */
+  --ch-7: #2ec4b6; /* teal glow */
+  --ch-font-heading: 'Cinzel', 'Trajan Pro', Georgia, serif;
+}
+
+[data-chapter='garden'] {
+  --ch-1: #e8a0b4; /* blush */
+  --ch-2: #d6537a; /* lily */
+  --ch-3: #b9a7e0; /* wisteria */
+  --ch-4: #f6efd9; /* daisy */
+  --ch-5: #5f8a4b; /* leaf */
+  --ch-6: #f2c879; /* golden light */
+  --ch-font-heading: 'Playfair Display', Georgia, serif;
+  --ch-heading-style: italic;
+}
+
+[data-chapter='resume'] {
+  --ch-1: #e8d5b0; /* parchment */
+  --ch-2: #2b1b12; /* ink */
+  --ch-3: #c9a24b; /* gold */
+  --ch-font-heading: var(--font-book);
+}
+
+[data-chapter='contact'] {
+  --ch-1: #070a18; /* night */
+  --ch-2: #1b2250; /* indigo */
+  --ch-3: #f5a33b; /* lantern */
+  --ch-4: #ffd08a; /* glow */
+  --ch-5: #f3e9c6; /* moon */
+  --ch-6: #12324a; /* river */
+  --ch-font-heading: 'Cormorant Garamond', Georgia, serif;
+  --ch-heading-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+    --dur-slow: 0ms;
+  }
+}

@@ -1,0 +1,197 @@
+/* ---------- The fairy (spec section 8) ---------- */
+
+.fairy {
+  --fairy-glow: #ffe3a3;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fairy[data-outfit='bow'] { --fairy-glow: #ffc6da; }
+.fairy[data-outfit='leafCrown'] { --fairy-glow: #e4f5a8; }
+.fairy[data-outfit='pirateHat'] { --fairy-glow: #b9eef0; }
+.fairy[data-outfit='wizardHat'] { --fairy-glow: #cdb8ff; }
+.fairy[data-outfit='flowerCrown'] { --fairy-glow: #ffd0e2; }
+.fairy[data-outfit='quill'] { --fairy-glow: #ffe6a8; }
+.fairy[data-outfit='lantern'] { --fairy-glow: #ffcf8a; }
+
+.fairy__trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The body is moved by the controller with translate3d(x, y) to her waist; -50% centres the sprite. */
+.fairy__body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+  transition: opacity 0.22s ease;
+}
+
+.fairy[data-state='hidden'] .fairy__body,
+.fairy.is-faded .fairy__body {
+  opacity: 0;
+}
+
+.fairy__sprite {
+  position: absolute;
+  left: -32px;
+  top: -32px;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 2px 3px rgb(40 20 10 / 0.25));
+}
+
+.fairy__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Small hit area on her body only, so she never blocks clicks on the page around her. */
+.fairy__hit {
+  position: absolute;
+  left: -15px;
+  top: -24px;
+  width: 30px;
+  height: 46px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.fairy[data-state='hidden'] .fairy__hit,
+.fairy[data-state='flying'] .fairy__hit {
+  pointer-events: none;
+}
+
+/* ---------- Outfits: drawn in the SVG, shown one at a time ---------- */
+
+.fairy-outfit {
+  display: none;
+}
+
+.fairy[data-outfit='bow'] .fairy-outfit--bow,
+.fairy[data-outfit='leafCrown'] .fairy-outfit--leafCrown,
+.fairy[data-outfit='pirateHat'] .fairy-outfit--pirateHat,
+.fairy[data-outfit='wizardHat'] .fairy-outfit--wizardHat,
+.fairy[data-outfit='flowerCrown'] .fairy-outfit--flowerCrown,
+.fairy[data-outfit='quill'] .fairy-outfit--quill,
+.fairy[data-outfit='lantern'] .fairy-outfit--lantern {
+  display: inline;
+}
+
+/* ---------- Wings, glow, little reactions ---------- */
+
+.fairy__wing {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: fairy-flap 0.42s ease-in-out infinite;
+}
+
+.fairy__wing path {
+  stroke: rgb(255 255 255 / 0.9);
+  stroke-width: 0.6;
+}
+
+.fairy__wing .fairy__vein {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 0.4;
+}
+
+.fairy[data-state='flying'] .fairy__wing {
+  animation-duration: 0.15s;
+}
+
+.fairy[data-state='perched'] .fairy__wing {
+  animation-duration: 1.8s;
+}
+
+@keyframes fairy-flap {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.28, 0.94);
+  }
+}
+
+.fairy__glow {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: fairy-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes fairy-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.fairy__lantern-glow {
+  animation: fairy-breathe 1.9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.fairy.is-glowing .fairy__sprite {
+  animation: fairy-pulse 0.7s ease-out;
+}
+
+@keyframes fairy-pulse {
+  0% {
+    filter: drop-shadow(0 0 0 var(--fairy-glow)) brightness(1);
+  }
+  35% {
+    filter: drop-shadow(0 0 14px var(--fairy-glow)) brightness(1.25);
+  }
+  100% {
+    filter: drop-shadow(0 2px 3px rgb(40 20 10 / 0.25)) brightness(1);
+  }
+}
+
+.fairy__body.is-wiggling .fairy__sprite {
+  animation: fairy-wiggle 0.4s ease-in-out;
+}
+
+@keyframes fairy-wiggle {
+  25% {
+    transform: rotate(-10deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(8deg) scale(1.04);
+  }
+}
+
+/* Reduced motion: wings rest half-open, the glow is steady; she fades instead of flying. */
+@media (prefers-reduced-motion: reduce) {
+  .fairy__wing,
+  .fairy__glow,
+  .fairy__lantern-glow {
+    animation: none;
+  }
+
+  .fairy__body.is-wiggling .fairy__sprite {
+    animation: none;
+  }
+
+  .fairy.is-glowing .fairy__sprite {
+    animation-duration: 0.9s;
+  }
+}
