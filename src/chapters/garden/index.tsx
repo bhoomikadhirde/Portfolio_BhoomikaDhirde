@@ -19,6 +19,7 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,6
 const BEDS = plantBeds();
 const TOTAL = beyondCode.length;
 const SILVER = { light: '#F4F6FA', deep: '#9AA6B8' } as const;
+const DAISY = { light: '#F6EFD9', deep: '#B9A7E0' } as const;
 
 /** Falling wisteria and blush petals (not drawn in calm mode). */
 const PETALS = Array.from({ length: 14 }, (_, i) => ({
@@ -246,10 +247,9 @@ export default function GardenChapter() {
     const text = flowerText(item);
     const isOpen = open?.id === item.id;
     const labelId = `flower-${item.id}`;
-    const daisy = bed === 'hobbies';
     const classes = [
       'flower',
-      daisy ? 'flower--daisy' : 'flower--lily',
+      'flower--lily',
       bloomed.has(item.id) ? 'is-bloomed' : '',
       watering.has(item.id) ? 'is-watering' : '',
       isOpen ? 'is-open' : '',
@@ -267,7 +267,7 @@ export default function GardenChapter() {
           onPointerEnter={(e) => onFlowerEnter(e, item.id)}
           onPointerLeave={(e) => onFlowerLeave(e, item.id)}
         >
-          {daisy ? <Daisy bloom={BED_BLOOM[bed]} /> : <Lily bloom={BED_BLOOM[bed]} />}
+          <Lily bloom={BED_BLOOM[bed]} />
         </button>
         <span className="flower__drops" aria-hidden="true">
           {[0, 1, 2, 3, 4].map((d) => (
@@ -333,10 +333,10 @@ export default function GardenChapter() {
           ))}
           <span className="arch-scene__clump arch-scene__clump--left">
             <Lily bloom={BED_BLOOM.awards} className="is-open-static" />
-            <Daisy bloom={BED_BLOOM.hobbies} className="is-open-static" />
+            <Daisy bloom={DAISY} className="is-open-static" />
           </span>
           <span className="arch-scene__clump arch-scene__clump--right">
-            <Daisy bloom={BED_BLOOM.hobbies} className="is-open-static" />
+            <Daisy bloom={DAISY} className="is-open-static" />
             <Lily bloom={BED_BLOOM.hackathons} className="is-open-static" />
           </span>
         </div>

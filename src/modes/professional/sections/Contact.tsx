@@ -6,7 +6,7 @@ import { ContactForm } from './ContactForm';
 
 export function Contact() {
   return (
-    <Section id="contact" eyebrow="Contact" title="Let's talk" tone="tinted">
+    <Section id="contact" eyebrow="Contact" title="Let's talk">
       <div className="pro-contact">
         <div className="pro-contact__info">
           <p>{ui.contactIntro}</p>

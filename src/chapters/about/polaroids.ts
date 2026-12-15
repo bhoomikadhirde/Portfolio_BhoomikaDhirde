@@ -16,7 +16,6 @@ export interface PolaroidData {
 }
 
 const TAPES: readonly Tape[] = ['blush', 'lilac', 'gold'];
-const FACT_VIGNETTES: readonly Vignette[] = ['chai', 'flower', 'star'];
 
 export const tapeOf = (index: number): Tape => TAPES[index % TAPES.length] ?? 'blush';
 
@@ -74,37 +73,5 @@ export function buildPolaroids(): readonly PolaroidData[] {
     budding: false,
   });
 
-  const hobbies = about.hobbies.filter((h) => !h.todo).map((h) => h.text);
-  list.push({
-    id: 'hobbies',
-    vignette: 'palette',
-    caption: copy.hobbies.caption,
-    title: copy.hobbies.title,
-    lines: hobbies.length > 0 ? hobbies : [copy.hobbies.soon],
-    budding: hobbies.length === 0,
-  });
-
-  const facts = about.funFacts.filter((f) => !f.todo).map((f) => f.text);
-  if (facts.length === 0) {
-    list.push({
-      id: 'fun-facts',
-      vignette: 'chai',
-      caption: copy.funFact.soonCaption,
-      title: copy.funFact.title,
-      lines: [copy.funFact.soon],
-      budding: true,
-    });
-  } else {
-    facts.forEach((fact, i) => {
-      list.push({
-        id: `fun-fact-${i + 1}`,
-        vignette: FACT_VIGNETTES[i % FACT_VIGNETTES.length] ?? 'chai',
-        caption: fill(copy.funFact.caption, { n: i + 1 }),
-        title: copy.funFact.title,
-        lines: [fact],
-        budding: false,
-      });
-    });
-  }
   return list;
 }

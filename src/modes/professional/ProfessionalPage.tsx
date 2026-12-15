@@ -9,6 +9,7 @@ import { Education } from './sections/Education';
 import { Experience } from './sections/Experience';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
+import { Certifications } from './sections/Certifications';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import './professional.css';
@@ -48,6 +49,7 @@ export function ProfessionalPage({ section }: ProfessionalPageProps) {
         <Experience />
         <Projects />
         <Skills />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

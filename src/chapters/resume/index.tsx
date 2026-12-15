@@ -124,7 +124,7 @@ function Resume({ headingRef }: { readonly headingRef: React.RefObject<HTMLHeadi
           <div key={p.id} className="cv__entry">
             <div className="cv__row">
               <h4 className="cv__what">{p.name}</h4>
-              <p className="cv__when">{p.period}</p>
+              {p.period ? <p className="cv__when">{p.period}</p> : null}
             </div>
             <p className="cv__summary">{p.summary}</p>
             <ul className="cv__points">

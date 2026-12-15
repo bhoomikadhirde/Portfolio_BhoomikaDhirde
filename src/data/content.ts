@@ -201,6 +201,106 @@ export const projects: readonly Project[] = [
     image: '/img/projects/doc-saab/cover.webp',
     imageAlt: 'Screenshot of the Doc-Saab patient triage dashboard',
   },
+  {
+    id: 'bespoke-atelier',
+    name: 'Bespoke Atelier - Tailor Management System',
+    summary:
+      'A full-stack Tailor Management & CRM platform with an AI voice/NLP assistant, 7-stage garment production pipeline, and automated billing.',
+    highlights: [
+      'Architected a React 19, TypeScript, Tailwind CSS, and Node.js/Express REST platform with role-based access control (RBAC) across Admin, Tailor, and Customer personas, real-time revenue analytics, client profile sync, and JSON-backed persistence.',
+      'Built an AI-powered voice and NLP workflow assistant integrating the Google Gemini API (@google/genai) with structured JSON intent parsing and the Web Speech API for hands-free measurement updates, order creation, and client lookups backed by an offline regex fallback parser.',
+      'Engineered an end-to-end 7-stage garment production pipeline and automated billing engine with an interactive SVG fitting mannequin (12+ body parameters), immutable order-level measurement snapshots, itemized invoicing (PAID/PARTIAL/UNPAID), event-triggered SMS/Email template alerts, and a companion Spring Boot / Spring Security + MySQL 8 schema.',
+    ],
+    metrics: [
+      { value: '7-Stage', label: 'garment production pipeline' },
+      { value: '12+', label: 'interactive mannequin parameters' },
+    ],
+    tech: [
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'RESTful APIs',
+      'Google Gemini API',
+      'Web Speech API',
+      'Java Spring Boot',
+      'Spring Security',
+      'MySQL 8',
+    ],
+    live: { label: 'Live demo', url: 'https://bespokeatelier.onrender.com/' },
+    repo: { label: 'GitHub', url: 'https://github.com/bhoomikadhirde/Tailor-Management-System' },
+    image: '/img/projects/bespoke-atelier/cover.webp',
+    imageAlt: 'Screenshot of the Bespoke Atelier Tailor Management System',
+  },
+  {
+    id: 'hospital-management',
+    name: 'Hospital Management System',
+    summary:
+      'A Java Swing & MySQL desktop reception and ward management platform automating patient admissions, bed occupancy, and real-time billing.',
+    highlights: [
+      'End-to-End Patient & Bed Lifecycle Automation: Built complete admission-to-discharge workflows syncing room occupancy (Occupied / Available) in MySQL to prevent double-booking and keep ward availability accurate.',
+      'Real-Time Billing & Secure Record Updates: Implemented parameterized PreparedStatement lookups and updates cross-referencing room pricing against patient deposits to compute pending dues on the fly.',
+      'Unified Front-Desk Command Center: Designed a centralized reception portal connecting live searchable room inventories, staff directories, department contacts, and ambulance availability/location tracking via dynamic JTable views powered by JDBC and ResultSet2xml.',
+    ],
+    metrics: [],
+    tech: ['Java', 'Java Swing', 'AWT', 'JDBC', 'MySQL', 'IntelliJ IDEA', 'OOP'],
+    live: null,
+    repo: { label: 'GitHub', url: 'https://github.com/bhoomikadhirde/Hospital_Management_System' },
+    image: '/img/projects/hospital-management/cover.webp',
+    imageAlt: 'Screenshot of the Hospital Management System desktop portal',
+  },
+  {
+    id: 'flappy-bird',
+    name: 'Flappy Bird Game',
+    summary:
+      'A 60 FPS Pygame Flappy Bird reinforcement learning environment with a PyTorch Deep Q-Network and a pure-NumPy MLP fallback.',
+    highlights: [
+      'Zero-Dependency-Lock RL Brain: Built a Deep Q-Network in PyTorch with Experience Replay and Target Networks, plus a from-scratch pure-NumPy MLP with manual backpropagation that activates automatically if PyTorch is not installed.',
+      'Custom Physics Engine Turned Gym Environment: Created a 60 FPS Flappy Bird engine in Pygame from the ground up with a reset() / step() RL loop, condensed 4-feature spatial state encoding, and shaped rewards for rapid policy convergence.',
+      'Train Headless, Watch Live: Added an SDL dummy-driver headless pipeline for multi-thousand-episode training with automatic best-model checkpointing, paired with an argparse CLI to switch between Human Play, Untrained Chaos, and Trained Autonomous AI modes.',
+    ],
+    metrics: [
+      { value: '60 FPS', label: 'custom Pygame physics engine' },
+      { value: '4-Feature', label: 'condensed spatial state encoding' },
+    ],
+    tech: [
+      'Python',
+      'PyTorch',
+      'NumPy',
+      'Pygame',
+      'Deep Q-Network (DQN)',
+      'Reinforcement Learning',
+      'Experience Replay',
+      'Target Networks',
+      'OOP',
+      'CLI (argparse)',
+    ],
+    live: null,
+    repo: { label: 'GitHub', url: 'https://github.com/bhoomikadhirde/Flappy-Bird-Game' },
+    image: '/img/projects/flappy-bird/cover.webp',
+    imageAlt: 'Screenshot of the Flappy Bird reinforcement learning simulation',
+  },
+  {
+    id: 'snake-game',
+    name: 'Snake Game',
+    summary:
+      'A dual-engine Reinforcement Learning Snake simulation (Tabular Q-Learning & PyTorch DQN) with live human-to-AI handoff.',
+    highlights: [
+      'Dual-Engine RL Architecture (Tabular to Deep RL): Switches between a lightweight zero-DL tabular Q-Learning agent and a PyTorch Deep Q-Network equipped with a 100K experience replay buffer, frozen target network, and automatic CPU/GPU device selection.',
+      'Interactive Human-AI Sandbox: Built a custom 60 FPS Pygame simulation with a live HUD where users can play manually or press A/H mid-game to hand control to the trained AI and watch real-time decision-making.',
+      'Fast Headless Training & Checkpointing: Includes an argparse CLI trainer with headless rendering bypass, rolling Avg(50) score metrics, throughput (ep/s) tracking, and automatic .pkl/.pth model persistence scaling to 2,000+ episodes.',
+    ],
+    metrics: [
+      { value: '100K', label: 'experience replay buffer (DQN)' },
+      { value: '2,000+', label: 'headless training episodes' },
+    ],
+    tech: ['Python', 'PyTorch (Deep Q-Network)', 'NumPy', 'Pygame', 'Q-Learning', 'Argparse', 'Pickle'],
+    live: null,
+    repo: { label: 'GitHub', url: 'https://github.com/bhoomikadhirde/Snake-Game-Ai' },
+    image: '/img/projects/snake-game/cover.webp',
+    imageAlt: 'Screenshot of the Snake Game AI simulation',
+  },
 ];
 
 export const skillGroups: readonly SkillGroup[] = [
@@ -217,42 +317,113 @@ export const skillGroups: readonly SkillGroup[] = [
  * TODO: Bhoomika to confirm. `usedIn` drives the potion cards, the quest filter and the cauldron brews in the Skills chapter.
  */
 export const skills: readonly Skill[] = [
-  { name: 'Java', group: 'languages', usedIn: [] },
-  { name: 'Python', group: 'languages', usedIn: ['rag-chatbot', 'glaucoma-detection'] },
+  { name: 'Java', group: 'languages', usedIn: ['bespoke-atelier', 'hospital-management'] },
+  { name: 'Python', group: 'languages', usedIn: ['rag-chatbot', 'glaucoma-detection', 'flappy-bird', 'snake-game'] },
   { name: 'C', group: 'languages', usedIn: [] },
   { name: 'JavaScript', group: 'languages', usedIn: ['heaven-fashion'] },
-  { name: 'TypeScript', group: 'languages', usedIn: ['doc-saab'] },
-  { name: 'SQL', group: 'languages', usedIn: [] },
+  { name: 'TypeScript', group: 'languages', usedIn: ['doc-saab', 'bespoke-atelier'] },
+  { name: 'SQL', group: 'languages', usedIn: ['bespoke-atelier', 'hospital-management'] },
   { name: 'HTML', group: 'languages', usedIn: ['heaven-fashion'] },
   { name: 'CSS', group: 'languages', usedIn: ['heaven-fashion'] },
 
-  { name: 'React.js', group: 'web', usedIn: ['doc-saab'] },
-  { name: 'Node.js', group: 'web', usedIn: ['doc-saab'] },
+  { name: 'React.js', group: 'web', usedIn: ['doc-saab', 'bespoke-atelier'] },
+  { name: 'Node.js', group: 'web', usedIn: ['doc-saab', 'bespoke-atelier'] },
+  { name: 'Express.js', group: 'web', usedIn: ['bespoke-atelier'] },
+  { name: 'Tailwind CSS', group: 'web', usedIn: ['bespoke-atelier'] },
+  { name: 'Spring Boot', group: 'web', usedIn: ['bespoke-atelier'] },
 
   { name: 'LangChain', group: 'ai-data', usedIn: ['rag-chatbot'] },
   { name: 'FAISS', group: 'ai-data', usedIn: ['rag-chatbot'] },
   { name: 'HuggingFace Embeddings', group: 'ai-data', usedIn: ['rag-chatbot'] },
   { name: 'EfficientNet-V2', group: 'ai-data', usedIn: ['glaucoma-detection'] },
   { name: 'Streamlit', group: 'ai-data', usedIn: ['rag-chatbot'] },
+  { name: 'Google Gemini API', group: 'ai-data', usedIn: ['bespoke-atelier'] },
+  { name: 'PyTorch', group: 'ai-data', usedIn: ['flappy-bird', 'snake-game'] },
+  { name: 'NumPy', group: 'ai-data', usedIn: ['flappy-bird', 'snake-game'] },
 
-  { name: 'MySQL', group: 'databases', usedIn: [] },
+  { name: 'MySQL', group: 'databases', usedIn: ['bespoke-atelier', 'hospital-management'] },
   { name: 'MongoDB', group: 'databases', usedIn: [] },
 
   { name: 'Data Structures and Algorithms', group: 'core', usedIn: [] },
-  { name: 'Object-Oriented Programming', group: 'core', usedIn: [] },
+  { name: 'Object-Oriented Programming', group: 'core', usedIn: ['hospital-management', 'flappy-bird'] },
 
-  { name: 'Git', group: 'tools', usedIn: ['heaven-fashion', 'rag-chatbot', 'doc-saab'] },
-  { name: 'GitHub', group: 'tools', usedIn: ['heaven-fashion', 'rag-chatbot', 'doc-saab'] },
+  {
+    name: 'Git',
+    group: 'tools',
+    usedIn: ['heaven-fashion', 'rag-chatbot', 'doc-saab', 'bespoke-atelier', 'hospital-management', 'flappy-bird', 'snake-game'],
+  },
+  {
+    name: 'GitHub',
+    group: 'tools',
+    usedIn: ['heaven-fashion', 'rag-chatbot', 'doc-saab', 'bespoke-atelier', 'hospital-management', 'flappy-bird', 'snake-game'],
+  },
   { name: 'Vercel', group: 'tools', usedIn: ['heaven-fashion', 'doc-saab'] },
+  { name: 'Pygame', group: 'tools', usedIn: ['flappy-bird', 'snake-game'] },
+  { name: 'Java Swing', group: 'tools', usedIn: ['hospital-management'] },
   { name: 'VS Code', group: 'tools', usedIn: [] },
 ];
 
 /** Garden chapter. Adding an item here adds a flower automatically. */
 export const beyondCode: readonly BeyondCodeItem[] = [
-  { id: 'todo-certificate', kind: 'certificate', title: 'TODO: certificate', detail: 'TODO: issuer and what it covers', todo: true },
-  { id: 'todo-hackathon', kind: 'hackathon', title: 'TODO: hackathon', detail: 'TODO: event, team and result', todo: true },
-  { id: 'todo-workshop', kind: 'workshop', title: 'TODO: workshop', detail: 'TODO: topic and organiser', todo: true },
-  { id: 'todo-hobby', kind: 'hobby', title: 'TODO: hobby', detail: 'TODO: a line about it', todo: true },
+  {
+    id: 'cert-oracle-agentic-ai',
+    kind: 'certificate',
+    title: 'Oracle Foundation Associate Agentic AI Badge & Certification',
+    detail:
+      'Completed Oracle certification in AI agent concepts, designing agents using LangChain and the OpenAI Agent Stack, implementing Model Context Protocol (MCP), and building agentic AI solutions using Oracle Cloud Infrastructure (OCI) Enterprise AI Platform and Oracle AI Database.',
+  },
+  {
+    id: 'cert-deloitte-data-analytics',
+    kind: 'certificate',
+    title: 'Deloitte Data Analytics Job Simulation',
+    detail:
+      "Completed Deloitte's job simulation in data analysis and forensic technology, developing a Tableau dashboard and leveraging Excel for data classification, analysis, and data-driven business insights.",
+  },
+  {
+    id: 'cert-ms-networking-cloud',
+    kind: 'certificate',
+    title: 'Introduction to Networking and Cloud Computing',
+    detail:
+      "Completed Microsoft's Introduction to Networking and Cloud Computing course, gaining foundational knowledge of computer networking, network protocols, security, virtualization, Microsoft Azure, and cloud infrastructure.",
+  },
+  {
+    id: 'cert-infosys-dsa-java',
+    kind: 'certificate',
+    title: 'Data Structures and Algorithms using Java',
+    detail:
+      "Completed Infosys Springboard's Data Structures and Algorithms using Java course, gaining practical knowledge of arrays, linked lists, stacks, queues, trees, graphs, sorting, searching, algorithm analysis, and problem-solving techniques.",
+  },
+  {
+    id: 'cert-ycce-programming-club',
+    kind: 'certificate',
+    title: 'Programming Club Certification',
+    detail:
+      'Completed the Programmers Club Coding Series (Weeks 1-12) conducted by the Department of Information Technology in Yeshwantrao Chavan College of Engineering and improved programming and problem-solving skills.',
+  },
+  {
+    id: 'hack-prarambh',
+    kind: 'hackathon',
+    title: 'Prarambh Hackathon',
+    detail: 'Participated in Prarambh Hackathon by Engineering India.',
+  },
+  {
+    id: 'hack-adobe',
+    kind: 'hackathon',
+    title: 'Adobe Hackathon',
+    detail: 'Participated in the Adobe Hackathon by L&T.',
+  },
+  {
+    id: 'hack-createch',
+    kind: 'hackathon',
+    title: 'Createch Hackathon',
+    detail: 'Participated in the Createch Hackathon.',
+  },
+  {
+    id: 'work-google-android-fest',
+    kind: 'workshop',
+    title: 'Google Android Campus Fest',
+    detail: 'Workshop for developers, organised by Google.',
+  },
 ];
 
 /** UI copy shared by both modes. */
@@ -335,7 +506,7 @@ export const book = {
 export const chapters: Readonly<Record<ChapterId, ChapterMeta>> = {
   about: { number: 1, label: 'About Me', title: 'The Dressing Table', hint: 'Polaroids, a diary and a few secrets' },
   forest: { number: 2, label: 'My Journey', title: 'Whispers of My Journey', hint: 'A woodland walk through the milestones' },
-  pirate: { number: 3, label: 'Projects', title: 'The Treasure Voyage', hint: 'Set sail for four islands' },
+  pirate: { number: 3, label: 'Projects', title: 'The Treasure Voyage', hint: 'Set sail for eight islands' },
   wizard: { number: 4, label: 'Skills', title: 'The Enchanted Study', hint: 'Potions, spells and a crystal orb' },
   garden: { number: 5, label: 'Beyond Code', title: 'The Secret Garden', hint: 'Where the lilies bloom' },
   resume: { number: 6, label: 'Resume', title: 'The Royal Scroll', hint: 'Break the seal' },
@@ -360,14 +531,18 @@ export const collectibles: readonly Collectible[] = [
 /** Words for Chapter 3, the treasure voyage through the projects. Project details come from `projects`. */
 export const voyage = {
   scrollHint: 'Scroll to set sail',
-  stage: 'The voyage: four project islands and a treasure cave. Use the islands or the map to open each project.',
+  stage: 'The voyage: eight project islands and a treasure cave. Use the islands or the map to open each project.',
   /** Names on the map; projects keep their own names on the cards. */
   stops: {
     harbor: 'Dawn Harbour',
     'heaven-fashion': 'Market Isle',
+    'hospital-management': 'Carehaven Isle',
     'rag-chatbot': 'Library Isle',
+    'flappy-bird': 'Skywing Spire',
     'glaucoma-detection': 'Sunken Ruin',
+    'snake-game': 'Serpent Atoll',
     'doc-saab': 'Lighthouse Isle',
+    'bespoke-atelier': 'Atelier Isle',
     cave: 'Treasure Cave',
   },
   dropAnchor: 'Drop anchor',
@@ -504,9 +679,9 @@ export const study = {
   },
   /** Which potions glow for each quest (skill names as in `skills`). */
   questSkills: {
-    web: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Node.js', 'MongoDB', 'Git', 'GitHub', 'Vercel'],
-    ai: ['Python', 'LangChain', 'FAISS', 'HuggingFace Embeddings', 'EfficientNet-V2', 'Streamlit'],
-    data: ['SQL', 'MySQL', 'MongoDB', 'Python', 'FAISS'],
+    web: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React.js', 'Node.js', 'Express.js', 'Tailwind CSS', 'Spring Boot', 'MongoDB', 'Git', 'GitHub', 'Vercel'],
+    ai: ['Python', 'LangChain', 'FAISS', 'HuggingFace Embeddings', 'EfficientNet-V2', 'Streamlit', 'Google Gemini API', 'PyTorch', 'NumPy'],
+    data: ['SQL', 'MySQL', 'MongoDB', 'Python', 'FAISS', 'NumPy'],
   },
   /** Invented potion labels, one per skill. */
   potions: {
@@ -520,11 +695,17 @@ export const study = {
     CSS: 'Prism Varnish',
     'React.js': 'Reactive Rosewater',
     'Node.js': 'Ember of Servers',
+    'Express.js': 'Courier Draught',
+    'Tailwind CSS': 'Zephyr Weave',
+    'Spring Boot': 'Clockwork Spring',
     LangChain: 'Chainlink Philtre',
     FAISS: 'Vector Dew',
     'HuggingFace Embeddings': 'Embrace Essence',
     'EfficientNet-V2': 'Owl-Eye Serum',
     Streamlit: 'Brookflow Tonic',
+    'Google Gemini API': 'Twin-Star Essence',
+    PyTorch: 'Ember Torch Oil',
+    NumPy: 'Matrix Philtre',
     MySQL: 'Ledger Nectar',
     MongoDB: 'Leafwater Tonic',
     'Data Structures and Algorithms': 'Charm of Swift Order',
@@ -532,6 +713,8 @@ export const study = {
     Git: 'Branchroot Bitters',
     GitHub: 'Hearthshare Elixir',
     Vercel: 'Swiftsail Spirit',
+    Pygame: 'Arcade Spark',
+    'Java Swing': 'Pendulum Syrup',
     'VS Code': "Scribe's Ink",
   } as Readonly<Record<string, string>>,
   usedIn: {
@@ -719,7 +902,7 @@ export const garden = {
   scrollHint: 'Step through the arch',
   enter: 'Step into the garden',
   bedsTitle: 'The flowerbeds',
-  intro: 'Every lily here is something I earned or learned beyond the code; the daisies are what I love doing. Hover or tap a flower to see it bloom.',
+  intro: 'Every lily here is something I earned or learned beyond the code. Hover or tap a flower to see it bloom.',
   silverLily: {
     label: 'A glowing silver lily, half hidden behind the arch',
     found: 'A silver lily! It only blooms for curious visitors.',

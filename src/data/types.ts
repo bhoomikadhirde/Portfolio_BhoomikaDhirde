@@ -3,7 +3,15 @@
  * this file only describes its shape so both modes stay in sync.
  */
 
-export type ProjectId = 'heaven-fashion' | 'rag-chatbot' | 'glaucoma-detection' | 'doc-saab';
+export type ProjectId =
+  | 'heaven-fashion'
+  | 'rag-chatbot'
+  | 'glaucoma-detection'
+  | 'doc-saab'
+  | 'bespoke-atelier'
+  | 'hospital-management'
+  | 'flappy-bird'
+  | 'snake-game';
 
 export type ChapterId =
   | 'about'
@@ -69,7 +77,7 @@ export interface Metric {
 export interface Project {
   readonly id: ProjectId;
   readonly name: string;
-  readonly period: string;
+  readonly period?: string;
   readonly summary: string;
   readonly highlights: readonly string[];
   readonly metrics: readonly Metric[];

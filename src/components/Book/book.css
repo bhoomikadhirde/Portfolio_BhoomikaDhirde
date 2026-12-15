@@ -194,10 +194,78 @@
   padding: 68px 12px 20px;
 }
 
-/* The open book fades away as the Professional portfolio takes over */
+/* The opening book gently zooms and dissolves into the Professional portfolio's paper background */
 .book-main--leaving {
   opacity: 0;
-  transition: opacity 0.6s ease;
+  transform: scale(1.03);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.book-scene__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--c-paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.book-scene--leaving .book-scene__veil {
+  opacity: 1;
+}
+
+/*
+ * Fast, GPU-composited cover opening: keep --book-w constant so the SVG leather/parchment
+ * textures rasterize once instead of repainting every frame during the 3D cover swing.
+ */
+.book-main--cover .book-stage {
+  --book-w: min(450px, 45vw, calc((100vh - 110px) / 1.42));
+  padding-bottom: 0;
+  transition: none;
+}
+
+@supports (height: 100dvh) {
+  .book-main--cover .book-stage {
+    --book-w: min(450px, 45vw, calc((100dvh - 110px) / 1.42));
+  }
+}
+
+.book-main--cover .book-stage__shadow {
+  width: calc(var(--book-w) * 2);
+  transform: translateX(-46%) translateY(-6%) scale(0.365, 0.73);
+  filter: blur(20px);
+  transition: transform 0.85s var(--ease-out);
+  will-change: transform;
+}
+
+.book-main--cover .book-stage--open .book-stage__shadow {
+  width: calc(var(--book-w) * 2);
+  transform: translateX(-50%) scale(1, 1);
+}
+
+.book-main--cover .book {
+  transform: translateY(-6%) scale(0.73) rotateX(6deg) rotateY(-20deg);
+  transition: transform 0.85s var(--ease-out);
+  will-change: transform;
+}
+
+.book-main--cover .book--opening,
+.book-main--cover .book--open {
+  transform: translateX(calc(var(--book-w) / 2)) scale(1);
+}
+
+.book-main--cover .book__cover {
+  transition: transform 0.88s var(--ease-book);
+  will-change: transform;
+}
+
+.book-main--cover .closure {
+  transition:
+    opacity 0.28s ease-out,
+    transform 0.32s cubic-bezier(0.5, 0, 0.75, 0);
 }
 
 .book-stage {
@@ -785,19 +853,36 @@
 /* ---------- Small screens: one page instead of a spread ---------- */
 
 @media (max-width: 719px) {
-  .book-stage--open {
+  .book-stage--open,
+  .book-main--cover .book-stage {
     --book-w: min(94vw, calc((100vh - 90px) / 1.42));
   }
 
   @supports (height: 100dvh) {
-    .book-stage--open {
+    .book-stage--open,
+    .book-main--cover .book-stage {
       --book-w: min(94vw, calc((100dvh - 90px) / 1.42));
     }
+  }
+
+  .book-main--cover .book-stage__shadow {
+    width: var(--book-w);
+    transform: translateX(-46%) translateY(-6%) scale(0.73);
+  }
+
+  .book-main--cover .book-stage--open .book-stage__shadow {
+    width: var(--book-w);
+    transform: translateX(-50%) scale(1);
   }
 
   .book--opening,
   .book--open {
     transform: none;
+  }
+
+  .book-main--cover .book--opening,
+  .book-main--cover .book--open {
+    transform: scale(1);
   }
 
   .book-stage--open .book-stage__shadow {
@@ -847,7 +932,9 @@
   .book,
   .book__cover,
   .closure,
-  .book-stage__shadow {
+  .book-stage__shadow,
+  .book-main--leaving,
+  .book-scene__veil {
     transition: none !important;
     animation: none !important;
   }

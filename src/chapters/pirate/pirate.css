@@ -39,8 +39,8 @@
   --pirate-font: 'Pirata One', 'Cinzel Decorative', Georgia, serif;
   position: relative;
   width: 100%;
-  height: 900vh;
-  height: 900dvh;
+  height: 1500vh;
+  height: 1500dvh;
   font-family: 'IM Fell English', 'Cormorant Garamond', Georgia, serif;
   color: #f7f0de;
 }
@@ -49,8 +49,8 @@
   --ship-w: clamp(132px, 40vw, 200px);
   --isle-w: clamp(150px, 46vw, 230px);
   --deep: 0.56;
-  height: 700vh;
-  height: 700dvh;
+  height: 1150vh;
+  height: 1150dvh;
 }
 
 .voyage__stage {
@@ -174,7 +174,7 @@
 .voyage__far {
   top: 0;
   left: 0;
-  width: calc(var(--w) * 3.6px);
+  width: calc(var(--w) * 4.5px);
   height: 0;
   z-index: 1;
   pointer-events: none;

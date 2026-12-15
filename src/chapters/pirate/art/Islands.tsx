@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 /**
- * The four project islands. Original SVG drawn for this project (inspired by the mood boards, not copied).
+ * The project islands. Original SVG drawn for this project (inspired by the mood boards, not copied).
  * Each viewBox is 320 x 220 with the waterline near y = 196, so the base sits in the sea.
  */
 
@@ -222,6 +222,173 @@ export function LighthouseIsle() {
           <path d={`M${x} 190 V202`} stroke="#5a3820" strokeWidth="3" />
           <circle cx={x} cy="182" r="3.5" fill="#ffd08a" className="isle-art__lights" />
           <ellipse cx={x} cy="208" rx="3" ry="7" fill="#ffd08a" opacity="0.35" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Hospital Management System: a sunlit coastal clinic with a medical cross and rescue pier. */
+export function HospitalIsle() {
+  return (
+    <svg className="isle-art" viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+      <ellipse cx="160" cy="200" rx="152" ry="12" fill="#8fe0d6" opacity="0.45" />
+      <path d="M22 200 Q72 152 162 154 Q248 152 298 200 Z" fill="#e5d3a3" />
+      <path d="M48 182 Q98 134 162 140 Q222 134 270 182 Z" fill="#639a67" />
+      {/* main hospital pavilion */}
+      <rect x="78" y="106" width="136" height="66" rx="3" fill="#f7f4eb" stroke="#c8c2b2" strokeWidth="1" />
+      <rect x="196" y="124" width="38" height="48" rx="2" fill="#ebe6d8" stroke="#c8c2b2" strokeWidth="1" />
+      <path d="M70 108 L146 72 L222 108 Z" fill="#1b6b84" />
+      <path d="M196 124 L218 110 L240 124 Z" fill="#23829e" />
+      {/* red cross emblem */}
+      <circle cx="146" cy="94" r="11" fill="#fffaf0" stroke="#1b6b84" strokeWidth="1.5" />
+      <path d="M143 87 H149 V91 H153 V97 H149 V101 H143 V97 H139 V91 H143 Z" fill="#d94848" />
+      {/* arched reception windows & entrance */}
+      <g fill="#7fd0de" className="isle-art__lights">
+        <rect x="92" y="122" width="16" height="22" rx="8" />
+        <rect x="116" y="122" width="16" height="22" rx="8" />
+        <rect x="160" y="122" width="16" height="22" rx="8" />
+        <rect x="184" y="122" width="16" height="22" rx="8" />
+        <rect x="208" y="136" width="14" height="18" rx="2" />
+      </g>
+      <rect x="136" y="140" width="20" height="32" rx="10" fill="#14364a" />
+      {/* ambulance skiff at the pier */}
+      <path d="M220 188 H292" stroke="#6b4527" strokeWidth="4" />
+      <path d="M236 188 V200 M274 188 V200" stroke="#4a2e1a" strokeWidth="3" />
+      <path d="M244 196 L288 196 L282 206 L250 206 Z" fill="#f7f4eb" stroke="#1b6b84" strokeWidth="1" />
+      <rect x="258" y="188" width="16" height="8" rx="2" fill="#e5484d" />
+      {/* palm beside the clinic */}
+      <path d="M56 178 Q48 144 60 114" fill="none" stroke="#7a5532" strokeWidth="4" strokeLinecap="round" />
+      <g fill="#3f7a3a">
+        <path d="M60 114 Q36 106 24 120 Q44 112 60 118 Z" />
+        <path d="M60 114 Q82 100 98 110 Q78 108 62 118 Z" />
+        <path d="M60 114 Q52 92 38 88 Q56 96 62 114 Z" />
+      </g>
+    </svg>
+  );
+}
+
+/** Flappy Bird RL: a sunset cliffside sky-arcade island with pipe arches and a soaring bird spire. */
+export function SkywingIsle() {
+  return (
+    <svg className="isle-art" viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+      <ellipse cx="160" cy="200" rx="146" ry="11" fill="#f2a65a" opacity="0.35" />
+      <path d="M22 202 Q66 146 160 150 Q254 146 298 202 Z" fill="#c9884c" />
+      <path d="M44 188 Q106 148 164 154 Q230 148 276 188 Z" fill="#5b8e46" />
+      {/* arcade emerald pipe towers */}
+      <g stroke="#255427" strokeWidth="1.5">
+        <rect x="86" y="114" width="30" height="58" fill="#4aa84f" />
+        <rect x="80" y="104" width="42" height="12" rx="2" fill="#63c768" />
+        <rect x="206" y="122" width="28" height="50" fill="#4aa84f" />
+        <rect x="200" y="112" width="40" height="12" rx="2" fill="#63c768" />
+      </g>
+      {/* central wooden observation spire & golden RL bird */}
+      <path d="M138 174 L148 86 H172 L182 174 Z" fill="#7a4e2a" stroke="#4a2e1a" strokeWidth="1.2" />
+      <rect x="142" y="80" width="36" height="10" rx="2" fill="#c9a24b" />
+      {/* flapping bird */}
+      <g transform="translate(160 54)">
+        <ellipse cx="0" cy="0" rx="16" ry="12" fill="#f5c842" stroke="#7a4e12" strokeWidth="1.4" />
+        <ellipse cx="-5" cy="2" rx="8" ry="5" fill="#fff5cf" />
+        <circle cx="8" cy="-4" r="4.5" fill="#ffffff" />
+        <circle cx="9.5" cy="-4" r="2" fill="#1c1410" />
+        <path d="M14 0 L24 3 L14 6 Z" fill="#e06d32" />
+        <path d="M-12 -2 Q-26 -14 -20 4 Q-12 6 -6 0 Z" fill="#ffe680" stroke="#7a4e12" strokeWidth="1" />
+      </g>
+      {/* floating reward rings */}
+      <g fill="none" stroke="#ffd27a" strokeWidth="2" opacity="0.85" className="isle-art__pages">
+        <circle cx="62" cy="78" r="7" />
+        <circle cx="256" cy="84" r="6" />
+      </g>
+    </svg>
+  );
+}
+
+/** Snake Game AI: a twilight rocky atoll with a glowing emerald serpent monolith and grid orbs. */
+export function SerpentIsle() {
+  const id = useId();
+  return (
+    <svg className="isle-art" viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id={`${id}-orb`}>
+          <stop offset="0" stopColor="#ff8a8a" />
+          <stop offset="0.55" stopColor="#e5484d" />
+          <stop offset="1" stopColor="#7a1f2b" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="160" cy="200" rx="150" ry="12" fill="#3ee0a0" opacity="0.28" />
+      <path d="M18 202 Q68 156 160 158 Q252 156 302 202 Z" fill="#2d4048" />
+      <path d="M44 196 Q110 170 160 172 Q220 170 280 196 Z" fill="#1e2d34" />
+      {/* ancient grid-carved stone tablet */}
+      <rect x="92" y="88" width="136" height="86" rx="8" fill="#3c5259" stroke="#233339" strokeWidth="2" />
+      <g stroke="#54737a" strokeWidth="1" opacity="0.55">
+        <path d="M114 94 V168 M136 94 V168 M158 94 V168 M180 94 V168 M202 94 V168" />
+        <path d="M98 112 H222 M98 134 H222 M98 156 H222" />
+      </g>
+      {/* glowing emerald pixel serpent winding across the grid */}
+      <g fill="#3ee0a0" stroke="#0e4a35" strokeWidth="1.2" className="isle-art__lights">
+        <rect x="106" y="144" width="18" height="18" rx="4" />
+        <rect x="128" y="144" width="18" height="18" rx="4" />
+        <rect x="128" y="122" width="18" height="18" rx="4" />
+        <rect x="150" y="122" width="18" height="18" rx="4" />
+        <rect x="150" y="100" width="18" height="18" rx="4" />
+        <rect x="172" y="100" width="20" height="18" rx="5" fill="#7cf7c4" />
+      </g>
+      <circle cx="186" cy="106" r="2" fill="#0d2219" />
+      <circle cx="186" cy="112" r="2" fill="#0d2219" />
+      {/* glowing apple target orb */}
+      <circle cx="204" cy="146" r="14" fill={`url(#${id}-orb)`} className="isle-art__lamp" />
+      <circle cx="204" cy="146" r="7" fill="#ff5c63" />
+      {/* tropical ferns */}
+      <g fill="#236b52">
+        <path d="M62 184 Q40 156 54 134 Q62 158 72 184 Z" />
+        <path d="M258 184 Q278 156 264 134 Q256 158 248 184 Z" />
+      </g>
+    </svg>
+  );
+}
+
+/** Bespoke Atelier: a lantern-lit tailor's boutique pavilion with golden needle spire and mannequin window. */
+export function AtelierIsle() {
+  const id = useId();
+  return (
+    <svg className="isle-art" viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id={`${id}-awning`} width="14" height="14" patternUnits="userSpaceOnUse">
+          <rect width="7" height="14" fill="#7a1f2b" />
+          <rect x="7" width="7" height="14" fill="#f6ead0" />
+        </pattern>
+        <radialGradient id={`${id}-glow`}>
+          <stop offset="0" stopColor="#ffe49e" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#ffd08a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="160" cy="202" rx="154" ry="12" fill="#ffd08a" opacity="0.28" />
+      <path d="M12 202 Q58 154 160 156 Q262 154 308 202 Z" fill="#3a2c2b" />
+      <path d="M36 200 Q100 176 160 178 Q230 176 286 200 Z" fill="#2b2022" />
+      {/* boutique pavilion */}
+      <rect x="74" y="106" width="172" height="72" rx="4" fill="#f3e9d2" stroke="#5a3820" strokeWidth="1.5" />
+      <path d="M64 108 L160 64 L256 108 Z" fill="#7a1f2b" stroke="#3a2414" strokeWidth="1.5" />
+      {/* golden needle & thread spool weathervane */}
+      <line x1="160" y1="64" x2="160" y2="28" stroke="#ffd27a" strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="160" cy="34" r="3" fill="none" stroke="#ffd27a" strokeWidth="1.8" />
+      <path d="M160 36 Q182 44 176 58 Q168 68 190 74" fill="none" stroke="#f2c94c" strokeWidth="1.6" />
+      <rect x="150" y="52" width="20" height="10" rx="2" fill="#c9a24b" />
+      {/* striped boutique awning */}
+      <path d="M78 134 L86 118 H234 L242 134 Z" fill={`url(#${id}-awning)`} stroke="#5a3820" strokeWidth="1" />
+      {/* warm glowing showcase windows & mannequin silhouette */}
+      <circle cx="116" cy="154" r="24" fill={`url(#${id}-glow)`} className="isle-art__lights" />
+      <rect x="94" y="138" width="44" height="32" rx="4" fill="#ffd98a" stroke="#5a3820" strokeWidth="1.2" />
+      <path d="M116 144 v18 M111 149 h10 l-2 10 h-6 Z" fill="#5a1f2b" stroke="#5a1f2b" strokeWidth="1" />
+      <rect x="182" y="138" width="44" height="32" rx="4" fill="#ffd98a" stroke="#5a3820" strokeWidth="1.2" />
+      <path d="M192 152 h24 M196 146 h16 M198 158 h12" stroke="#7a1f2b" strokeWidth="1.5" />
+      <rect x="148" y="142" width="24" height="36" rx="12" fill="#4a2e1a" />
+      {/* harbour lanterns */}
+      <path d="M46 186 H274" stroke="#5a3820" strokeWidth="3.5" />
+      {[56, 264].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 186 V202`} stroke="#5a3820" strokeWidth="3" />
+          <circle cx={x} cy="178" r="4" fill="#ffd08a" className="isle-art__lights" />
+          <ellipse cx={x} cy="208" rx="4" ry="7" fill="#ffd08a" opacity="0.35" />
         </g>
       ))}
     </svg>

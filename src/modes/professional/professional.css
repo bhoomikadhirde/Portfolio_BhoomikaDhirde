@@ -95,6 +95,7 @@
   min-height: 44px;
   padding: 0 var(--space-3);
   font-size: 0.95rem;
+  white-space: nowrap;
   text-decoration: none;
   color: var(--c-ink-soft);
   border-radius: var(--radius-sm);
@@ -113,6 +114,7 @@
   min-height: 36px;
   padding: 0 var(--space-3);
   font-size: 0.85rem;
+  white-space: nowrap;
   color: var(--c-gold-deep);
   text-decoration: none;
   border: 1px solid rgb(201 162 75 / 0.55);
@@ -135,7 +137,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .pro-header__menu-btn {
     display: grid;
   }
@@ -590,6 +592,22 @@
   background: linear-gradient(135deg, #3b5ba9, #0b1b33);
 }
 
+.pro-project__img--bespoke-atelier {
+  background: linear-gradient(135deg, #7a1f2b, #c9a24b);
+}
+
+.pro-project__img--hospital-management {
+  background: linear-gradient(135deg, #1b6b84, #14364a);
+}
+
+.pro-project__img--flappy-bird {
+  background: linear-gradient(135deg, #e07b39, #2c3a6c);
+}
+
+.pro-project__img--snake-game {
+  background: linear-gradient(135deg, #1f8a5b, #112438);
+}
+
 .pro-project__body {
   display: flex;
   flex-direction: column;
@@ -696,6 +714,33 @@
   background: #fffaf1;
   border: 1px solid var(--c-line);
   border-radius: 999px;
+}
+
+/* ---------- Certifications ---------- */
+
+.pro-certs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-5);
+}
+
+.pro-cert {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.pro-cert__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pro-cert__detail {
+  color: var(--c-ink-soft);
+  line-height: 1.65;
 }
 
 /* ---------- Contact ---------- */

@@ -13,20 +13,24 @@ export interface Stop {
   readonly at: number;
 }
 
-/** Chronological, as in the spec: Doc-Saab is the last island before the cave. */
+/** Eight project islands between Dawn Harbour and the Treasure Cave (with Sunken Ruin at the underwater dive). */
 export const STOPS: readonly Stop[] = [
   { id: 'harbor', at: 0 },
-  { id: 'heaven-fashion', at: 0.15 },
-  { id: 'rag-chatbot', at: 0.33 },
-  { id: 'glaucoma-detection', at: 0.53 },
-  { id: 'doc-saab', at: 0.78 },
+  { id: 'heaven-fashion', at: 0.09 },
+  { id: 'hospital-management', at: 0.19 },
+  { id: 'rag-chatbot', at: 0.29 },
+  { id: 'flappy-bird', at: 0.39 },
+  { id: 'glaucoma-detection', at: 0.52 },
+  { id: 'snake-game', at: 0.65 },
+  { id: 'doc-saab', at: 0.77 },
+  { id: 'bespoke-atelier', at: 0.87 },
   { id: 'cave', at: 1 },
 ];
 
 export const ISLAND_STOPS = STOPS.filter((s): s is Stop & { id: ProjectId } => s.id !== 'harbor' && s.id !== 'cave');
 
 /** World length in screen widths: the camera travels `p * WORLD_WIDTHS` widths. */
-export const WORLD_WIDTHS = 6;
+export const WORLD_WIDTHS = 10;
 
 export const clamp = (v: number, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -109,12 +113,12 @@ export interface Mood {
 }
 
 export function moodAt(p: number): Mood {
-  const under = smooth(0.45, 0.5, p) * (1 - smooth(0.6, 0.65, p));
-  const cave = smooth(0.87, 0.93, p);
+  const under = smooth(0.45, 0.5, p) * (1 - smooth(0.59, 0.63, p));
+  const cave = smooth(0.91, 0.96, p);
   const night = smooth(0.6, 0.68, p) * (1 - cave);
-  const storm = smooth(0.65, 0.69, p) * (1 - smooth(0.72, 0.76, p));
-  const fog = 1 - smooth(0.02, 0.1, p);
-  // The sun climbs from the dawn horizon and sets in the west around the library island.
+  const storm = smooth(0.67, 0.7, p) * (1 - smooth(0.73, 0.76, p));
+  const fog = 1 - smooth(0.02, 0.08, p);
+  // The sun climbs from the dawn horizon and sets in the west around Skywing Spire.
   const t = clamp(p / 0.46);
   const sun = {
     x: lerp(0.18, 0.84, t),
@@ -152,12 +156,16 @@ export function calmProgress(p: number): number {
 /* ---------- the route on the mini-map (viewBox 0 0 200 130) ---------- */
 
 export const MAP_POINTS: Readonly<Record<StopId, readonly [number, number]>> = {
-  harbor: [18, 104],
-  'heaven-fashion': [52, 66],
-  'rag-chatbot': [92, 96],
-  'glaucoma-detection': [122, 50],
-  'doc-saab': [158, 86],
-  cave: [184, 30],
+  harbor: [16, 102],
+  'heaven-fashion': [34, 62],
+  'hospital-management': [56, 98],
+  'rag-chatbot': [74, 52],
+  'flappy-bird': [96, 88],
+  'glaucoma-detection': [114, 42],
+  'snake-game': [134, 82],
+  'doc-saab': [154, 44],
+  'bespoke-atelier': [172, 82],
+  cave: [184, 28],
 };
 
 type Pt = readonly [number, number];

@@ -52,7 +52,7 @@ export function MapCard({ project, isle, onClose }: MapCardProps) {
           <h2 className="map-card__title" id={titleId}>
             {project.name}
           </h2>
-          <p className="map-card__period">{project.period}</p>
+          {project.period && <p className="map-card__period">{project.period}</p>}
 
           <figure className="map-card__plate">
             <ImageWithFallback

@@ -7,7 +7,21 @@ import { playSfx, setAmbienceParam, triggerAmbience } from '../../components/Aud
 import { ensureFontCss } from '../../components/Book/fonts';
 import { Icon } from '../../components/Icon';
 
-import { Chest, Clam, HarbourDock, Jellyfish, LibraryIsle, LighthouseIsle, MarketIsle, RivalShip, SunkenRuin } from './art/Islands';
+import {
+  AtelierIsle,
+  Chest,
+  Clam,
+  HarbourDock,
+  HospitalIsle,
+  Jellyfish,
+  LibraryIsle,
+  LighthouseIsle,
+  MarketIsle,
+  RivalShip,
+  SerpentIsle,
+  SkywingIsle,
+  SunkenRuin,
+} from './art/Islands';
 import { CaveFrame, CLOUD_PERIOD_VW, CloudStrip, FarShore, Gulls, Stars, WAVE_PERIOD_VW, WaveStrip } from './art/Scenery';
 import { Ship } from './art/Ship';
 import { MapCard } from './MapCard';
@@ -38,9 +52,13 @@ const LAYOUT = {
 
 const ISLAND_ART: Readonly<Record<ProjectId, () => JSX.Element>> = {
   'heaven-fashion': MarketIsle,
+  'hospital-management': HospitalIsle,
   'rag-chatbot': LibraryIsle,
+  'flappy-bird': SkywingIsle,
   'glaucoma-detection': SunkenRuin,
+  'snake-game': SerpentIsle,
   'doc-saab': LighthouseIsle,
+  'bespoke-atelier': AtelierIsle,
 };
 
 /** The rival ship shows up once, between the market and the library. */
@@ -179,8 +197,8 @@ export default function PirateChapter() {
       for (const el of islands) {
         const d = Math.abs(Number(el.dataset.at) - p);
         // Data attributes, not classes: React re-renders the class list of some of these.
-        el.toggleAttribute('data-near', d < 0.09);
-        el.toggleAttribute('data-here', d < 0.035);
+        el.toggleAttribute('data-near', d < 0.06);
+        el.toggleAttribute('data-here', d < 0.025);
       }
 
       const { index } = nearestStop(raw);

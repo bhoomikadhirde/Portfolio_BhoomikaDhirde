@@ -8,7 +8,7 @@ import type { ChapterId } from '../data/types';
  *   #/magic            magical book
  *   #/magic/<chapter>  a chapter of the magical book
  */
-export const proSections = ['about', 'education', 'experience', 'projects', 'skills', 'contact'] as const;
+export const proSections = ['about', 'education', 'experience', 'projects', 'skills', 'certifications', 'contact'] as const;
 export type ProSection = (typeof proSections)[number];
 
 const chapterIds: readonly ChapterId[] = [

@@ -29,7 +29,7 @@ function ProjectCard({ project }: { readonly project: Project }) {
     <article className="pro-card pro-project" aria-labelledby={headingId}>
       <ProjectImage project={project} />
       <div className="pro-project__body">
-        <p className="pro-card__period">{project.period}</p>
+        {project.period && <p className="pro-card__period">{project.period}</p>}
         <h3 id={headingId} className="pro-card__title">
           {project.name}
         </h3>

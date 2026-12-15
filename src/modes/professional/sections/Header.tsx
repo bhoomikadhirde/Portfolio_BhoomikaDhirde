@@ -14,6 +14,7 @@ const navLabels: Record<ProSection, string> = {
   experience: 'Experience',
   projects: 'Projects',
   skills: 'Skills',
+  certifications: 'Certifications',
   contact: 'Contact',
 };
 

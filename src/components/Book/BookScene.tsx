@@ -36,12 +36,14 @@ interface BookSceneProps {
   readonly children: ReactNode;
   /** Warm golden aura behind the book (hovering the Magical seal). */
   readonly glowing?: boolean;
+  /** Fades the dark room toward the Professional page's paper color during handoff. */
+  readonly leaving?: boolean;
 }
 
 /** Candle-lit desk the book rests on. Decorative layers only. */
-export function BookScene({ children, glowing = false }: BookSceneProps) {
+export function BookScene({ children, glowing = false, leaving = false }: BookSceneProps) {
   return (
-    <div className={`book-scene ${glowing ? 'is-glowing' : ''}`}>
+    <div className={`book-scene ${glowing ? 'is-glowing' : ''} ${leaving ? 'book-scene--leaving' : ''}`}>
       <div className="book-scene__backdrop" aria-hidden="true">
         <div className="book-scene__desk" />
         <Candle side="left" />
@@ -50,6 +52,7 @@ export function BookScene({ children, glowing = false }: BookSceneProps) {
         <div className="book-scene__vignette" />
       </div>
       {children}
+      <div className="book-scene__veil" aria-hidden="true" />
     </div>
   );
 }

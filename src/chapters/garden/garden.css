@@ -638,11 +638,11 @@
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, 290px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px) minmax(0, 1fr);
   grid-template-areas:
     'awards bath hackathons'
-    'workshops bath hobbies';
-  gap: 56px 34px;
+    '. workshops .';
+  gap: 44px 34px;
   align-items: center;
   max-width: 1120px;
   margin: 0 auto;
@@ -794,6 +794,15 @@
   width: 128px;
 }
 
+/* When a flowerbed holds 3+ flowers, size them to stand side-by-side along the mound. */
+.bed__flowers:has(.flower:nth-child(3)) .flower {
+  width: clamp(80px, 7.6vw, 94px);
+}
+
+.bed__flowers:has(.flower:nth-child(5)) .flower {
+  width: clamp(58px, 5.4vw, 69px);
+}
+
 .flower.is-open {
   z-index: 20;
 }
@@ -906,7 +915,7 @@
   left: 50%;
   bottom: 62%;
   z-index: 10;
-  width: min(230px, 84vw);
+  width: min(275px, 86vw);
   padding: 12px 14px 13px;
   translate: calc(-50% + var(--nudge, 0px)) 0;
   border-radius: 6px;
@@ -1445,8 +1454,14 @@
     grid-template-areas:
       'bath bath'
       'awards hackathons'
-      'workshops hobbies';
+      'workshops workshops';
     gap: 44px 20px;
+  }
+
+  .bed--workshops {
+    max-width: 380px;
+    width: 100%;
+    justify-self: center;
   }
 }
 
@@ -1495,7 +1510,7 @@
 
   .beds__ring {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'bath' 'awards' 'hackathons' 'workshops' 'hobbies';
+    grid-template-areas: 'bath' 'awards' 'hackathons' 'workshops';
     gap: 40px;
   }
 
