@@ -36,6 +36,7 @@ export function Header({ currentSection }: HeaderProps) {
 
   return (
     <header className="pro-header">
+      <div className="pro-header__progress" aria-hidden="true" />
       <div className="pro-container pro-header__inner">
         <a
           className="pro-header__brand"

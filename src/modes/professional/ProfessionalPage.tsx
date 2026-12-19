@@ -12,6 +12,7 @@ import { Skills } from './sections/Skills';
 import { Certifications } from './sections/Certifications';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
+import { AmbientAtmosphere } from './AmbientAtmosphere';
 import './professional.css';
 
 interface ProfessionalPageProps {
@@ -20,6 +21,7 @@ interface ProfessionalPageProps {
 
 export function ProfessionalPage({ section }: ProfessionalPageProps) {
   const isFirstRender = useRef(true);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     document.title = site.title;
@@ -34,7 +36,8 @@ export function ProfessionalPage({ section }: ProfessionalPageProps) {
   }, [section]);
 
   return (
-    <div className="pro">
+    <div ref={rootRef} className="pro">
+      <AmbientAtmosphere containerRef={rootRef} />
       <a className="skip-link" href="#main" onClick={(event) => {
         event.preventDefault();
         document.getElementById('main')?.focus();

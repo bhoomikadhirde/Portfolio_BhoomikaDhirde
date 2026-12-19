@@ -205,11 +205,11 @@ export const projects: readonly Project[] = [
     id: 'bespoke-atelier',
     name: 'Bespoke Atelier - Tailor Management System',
     summary:
-      'A full-stack Tailor Management & CRM platform with an AI voice/NLP assistant, 7-stage garment production pipeline, and automated billing.',
+      'A full-stack Tailor Management & CRM platform with an AI voice assistant, 7-stage production pipeline, and automated billing.',
     highlights: [
-      'Architected a React 19, TypeScript, Tailwind CSS, and Node.js/Express REST platform with role-based access control (RBAC) across Admin, Tailor, and Customer personas, real-time revenue analytics, client profile sync, and JSON-backed persistence.',
-      'Built an AI-powered voice and NLP workflow assistant integrating the Google Gemini API (@google/genai) with structured JSON intent parsing and the Web Speech API for hands-free measurement updates, order creation, and client lookups backed by an offline regex fallback parser.',
-      'Engineered an end-to-end 7-stage garment production pipeline and automated billing engine with an interactive SVG fitting mannequin (12+ body parameters), immutable order-level measurement snapshots, itemized invoicing (PAID/PARTIAL/UNPAID), event-triggered SMS/Email template alerts, and a companion Spring Boot / Spring Security + MySQL 8 schema.',
+      'Role-based React, TypeScript, and Node.js/Express platform for Admins, Tailors, and Customers with live analytics.',
+      'Gemini-powered voice/NLP assistant with Web Speech API for hands-free measurements, orders, and client lookups.',
+      '7-stage garment pipeline with an interactive fitting mannequin (12+ parameters) and itemized invoicing.',
     ],
     metrics: [
       { value: '7-Stage', label: 'garment production pipeline' },
@@ -237,11 +237,11 @@ export const projects: readonly Project[] = [
     id: 'hospital-management',
     name: 'Hospital Management System',
     summary:
-      'A Java Swing & MySQL desktop reception and ward management platform automating patient admissions, bed occupancy, and real-time billing.',
+      'A Java Swing & MySQL desktop portal for managing patient admissions, bed occupancy, and billing.',
     highlights: [
-      'End-to-End Patient & Bed Lifecycle Automation: Built complete admission-to-discharge workflows syncing room occupancy (Occupied / Available) in MySQL to prevent double-booking and keep ward availability accurate.',
-      'Real-Time Billing & Secure Record Updates: Implemented parameterized PreparedStatement lookups and updates cross-referencing room pricing against patient deposits to compute pending dues on the fly.',
-      'Unified Front-Desk Command Center: Designed a centralized reception portal connecting live searchable room inventories, staff directories, department contacts, and ambulance availability/location tracking via dynamic JTable views powered by JDBC and ResultSet2xml.',
+      'Admission-to-discharge workflows synced with MySQL to track live bed availability and prevent double-booking.',
+      'Real-time billing with parameterized PreparedStatement queries computing pending dues against deposits.',
+      'Centralized front-desk views for rooms, staff directories, departments, and ambulance tracking.',
     ],
     metrics: [],
     tech: ['Java', 'Java Swing', 'AWT', 'JDBC', 'MySQL', 'IntelliJ IDEA', 'OOP'],
@@ -254,11 +254,11 @@ export const projects: readonly Project[] = [
     id: 'flappy-bird',
     name: 'Flappy Bird Game',
     summary:
-      'A 60 FPS Pygame Flappy Bird reinforcement learning environment with a PyTorch Deep Q-Network and a pure-NumPy MLP fallback.',
+      'A 60 FPS Pygame Flappy Bird reinforcement learning environment with a PyTorch DQN and pure-NumPy fallback.',
     highlights: [
-      'Zero-Dependency-Lock RL Brain: Built a Deep Q-Network in PyTorch with Experience Replay and Target Networks, plus a from-scratch pure-NumPy MLP with manual backpropagation that activates automatically if PyTorch is not installed.',
-      'Custom Physics Engine Turned Gym Environment: Created a 60 FPS Flappy Bird engine in Pygame from the ground up with a reset() / step() RL loop, condensed 4-feature spatial state encoding, and shaped rewards for rapid policy convergence.',
-      'Train Headless, Watch Live: Added an SDL dummy-driver headless pipeline for multi-thousand-episode training with automatic best-model checkpointing, paired with an argparse CLI to switch between Human Play, Untrained Chaos, and Trained Autonomous AI modes.',
+      'Deep Q-Network with experience replay and target networks, plus a pure-NumPy MLP fallback.',
+      'Custom 60 FPS Pygame engine wrapped as a reset()/step() RL environment with 4-feature state encoding.',
+      'Headless training pipeline with checkpointing and CLI modes for Human, Untrained, and AI play.',
     ],
     metrics: [
       { value: '60 FPS', label: 'custom Pygame physics engine' },
@@ -285,11 +285,11 @@ export const projects: readonly Project[] = [
     id: 'snake-game',
     name: 'Snake Game',
     summary:
-      'A dual-engine Reinforcement Learning Snake simulation (Tabular Q-Learning & PyTorch DQN) with live human-to-AI handoff.',
+      'A dual-engine RL Snake simulation (Tabular Q-Learning & PyTorch DQN) with live human-to-AI handoff.',
     highlights: [
-      'Dual-Engine RL Architecture (Tabular to Deep RL): Switches between a lightweight zero-DL tabular Q-Learning agent and a PyTorch Deep Q-Network equipped with a 100K experience replay buffer, frozen target network, and automatic CPU/GPU device selection.',
-      'Interactive Human-AI Sandbox: Built a custom 60 FPS Pygame simulation with a live HUD where users can play manually or press A/H mid-game to hand control to the trained AI and watch real-time decision-making.',
-      'Fast Headless Training & Checkpointing: Includes an argparse CLI trainer with headless rendering bypass, rolling Avg(50) score metrics, throughput (ep/s) tracking, and automatic .pkl/.pth model persistence scaling to 2,000+ episodes.',
+      'Switches between tabular Q-Learning and a PyTorch DQN with a 100K replay buffer and target network.',
+      'Custom 60 FPS Pygame HUD where players press A/H mid-game to hand control to the trained AI.',
+      'Fast headless CLI trainer tracking rolling Avg(50) score and saving model checkpoints over 2,000+ episodes.',
     ],
     metrics: [
       { value: '100K', label: 'experience replay buffer (DQN)' },
