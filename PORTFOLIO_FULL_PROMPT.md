@@ -69,7 +69,7 @@ The quality bar: it must feel like a real, polished, original product, not a tem
 - Resume PDF: `/docs/Bhoomika_Dhirde_Resume.pdf` (download button)
 
 **Education**
-- B.Tech, Information Technology: Yeshwantrao Chavan College of Engineering (YCCE), Nagpur, Maharashtra. 2023 - 2027. CGPA 7.97
+- B.Tech, Information Technology: Yeshwantrao Chavan College of Engineering (YCCE), Nagpur, Maharashtra. 2023 - 2027. CGPA 8.0
 - 12th HSC (State Board), Science: Somalwar Nikalas Junior College, Nagpur. 2022 - 2023
 - 10th SSC (State Board): Somalwar Nikalas High School, Nagpur. 2020 - 2021
 
@@ -185,7 +185,7 @@ Pastel vanity desk seen from above: mirror, polaroids, washi tape, stickers, dia
 
 ### Chapter 2: Education and Journey ("Whispers of My Journey"), forest animals
 Soft watercolor woodland. Scroll walks a winding path; time of day moves from misty morning to golden afternoon to firefly dusk. Parallax layers: distant pines, mid trees, path, swaying foreground flowers. Idle life: blinking, ear twitches, drifting butterflies. Title appears in a cream scalloped frame with a green ribbon banner.
-Stops (cream speech bubble on hover/tap): **Rabbit** = 10th SSC (2020-21); **Fawn** = 12th HSC (2022-23); **Owl** = B.Tech IT at YCCE (2023-2027, CGPA 7.97); **Fox** by a small treehouse = InternPe internship (June-July 2025); **Bear** under a big oak = "What's next" with links to Projects and Contact. **Hedgehog** hides a fun fact. **Squirrel** holds the golden acorn (collectible). **Raccoon** = free slot for extra milestones (`TODO`).
+Stops (cream speech bubble on hover/tap): **Rabbit** = 10th SSC (2020-21); **Fawn** = 12th HSC (2022-23); **Owl** = B.Tech IT at YCCE (2023-2027, CGPA 8.0); **Fox** by a small treehouse = InternPe internship (June-July 2025); **Bear** under a big oak = "What's next" with links to Projects and Contact. **Hedgehog** hides a fun fact. **Squirrel** holds the golden acorn (collectible). **Raccoon** = free slot for extra milestones (`TODO`).
 Fairy: leaf crown, fireflies join her trail. Sound: birdsong -> stream -> crickets at dusk, owl hoot at the owl stop. Transition in: leaves swirl and clear.
 
 ### Chapter 3: Projects ("The Treasure Voyage"), pirate seas

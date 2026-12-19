@@ -82,7 +82,7 @@ export const education: readonly EducationEntry[] = [
     institution: 'Yeshwantrao Chavan College of Engineering (YCCE)',
     location: 'Nagpur, Maharashtra',
     period: '2023 - 2027',
-    detail: 'CGPA 7.97',
+    detail: 'CGPA 8.0',
   },
   {
     id: 'hsc',

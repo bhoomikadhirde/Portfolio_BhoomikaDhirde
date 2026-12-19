@@ -13,7 +13,7 @@ The book is dark antique collage; this art is bright watercolor. Every chapter's
 |---|---|---|
 | 1 | Rabbit at a mossy stump | 10th SSC, 2020-21 |
 | 2 | Fawn in a flower meadow | 12th HSC (Science), 2022-23 |
-| 3 | Owl on a tall stump | B.Tech IT at YCCE, 2023-2027, CGPA 7.97 |
+| 3 | Owl on a tall stump | B.Tech IT at YCCE, 2023-2027, CGPA 8.0 |
 | 4 | Fox by a little treehouse | InternPe Web Development internship, June-July 2025 |
 | 5 | Bear under a big oak (finish) | "What's next", links to Projects and Contact |
 - Hedgehog hides in the grass: click for a fun fact. Squirrel holds the golden acorn (collectible). Raccoon: free slot for extras (hackathon, workshop, club) - TODO.
